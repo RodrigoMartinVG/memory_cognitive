@@ -1,0 +1,494 @@
+/*
+ * Estilos específicos del renderer de puzzle (slots y fichas), que no tienen
+ * un componente Mantine directo. Usan variables del tema de Mantine para
+ * heredar color, radio y modo claro/oscuro sin fijar una paleta propia.
+ * El resto de la UI usa componentes de Mantine.
+ */
+
+.puzzle-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  background: light-dark(#efeae1, var(--mantine-color-dark-6));
+  border-radius: var(--mantine-radius-md);
+  font-size: 1.1rem;
+  min-height: 60px;
+}
+
+.puzzle-text {
+  padding: 0 0.1rem;
+}
+
+.puzzle-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  min-height: 40px;
+  padding: 0.1rem 0.3rem;
+  border: 1px dashed var(--mantine-color-dimmed);
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-body);
+  vertical-align: middle;
+}
+
+.puzzle-slot.over {
+  border-style: solid;
+  border-color: var(--mantine-color-text);
+}
+
+.puzzle-slot.filled {
+  border-style: solid;
+  border-color: var(--mantine-color-default-border);
+  cursor: pointer;
+}
+
+.puzzle-slot.correct {
+  border-style: solid;
+  border-color: var(--mantine-color-green-6);
+}
+
+.puzzle-slot.incorrect {
+  border-style: solid;
+  border-color: var(--mantine-color-red-6);
+}
+
+.puzzle-slot-empty {
+  display: inline-block;
+  width: 44px;
+  height: 18px;
+}
+
+.puzzle-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px dashed var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  min-height: 54px;
+}
+
+.puzzle-bank.over {
+  border-color: var(--mantine-color-dimmed);
+}
+
+.puzzle-token {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  background: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-text);
+  border-radius: var(--mantine-radius-sm);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.puzzle-token.draggable {
+  cursor: grab;
+}
+
+/* Copia flotante mientras se arrastra (DragOverlay). */
+.puzzle-token.dragging {
+  cursor: grabbing;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transform: scale(1.05);
+}
+
+.katex {
+  font-size: 1.04em;
+}
+
+/* --- Formula (reconstruir una fórmula; KaTeX renderiza todo, React superpone) --- */
+
+.formula-canvas {
+  position: relative;
+  padding: 1.5rem 1rem;
+  background: light-dark(#efeae1, var(--mantine-color-dark-6));
+  border-radius: var(--mantine-radius-md);
+  overflow-x: auto;
+  font-size: 1.15rem;
+}
+
+.formula-canvas .katex-display {
+  margin: 0;
+}
+
+/* Caja del hueco vacío (dibujada por KaTeX con \boxed): tono tenue. */
+.formula-canvas .boxed,
+.formula-canvas .fbox {
+  border-color: var(--mantine-color-dimmed);
+}
+
+/* Zona interactiva superpuesta a cada hueco. */
+.formula-slot-ov {
+  position: absolute;
+  border-radius: var(--mantine-radius-sm);
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.formula-slot-ov.empty {
+  border: 1px dashed transparent;
+}
+
+.formula-slot-ov.over {
+  border: 1px solid var(--mantine-color-text);
+  background: color-mix(in srgb, var(--mantine-color-text) 12%, transparent);
+}
+
+.formula-slot-ov.filled {
+  cursor: pointer;
+}
+
+.formula-slot-ov.correct {
+  border: 2px solid var(--mantine-color-green-6);
+}
+
+.formula-slot-ov.incorrect {
+  border: 2px solid var(--mantine-color-red-6);
+}
+
+/* --- Math input (escribir una fórmula en LaTeX con preview KaTeX) --- */
+
+.math-input-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 1rem;
+  background: light-dark(#efeae1, var(--mantine-color-dark-6));
+  border-radius: var(--mantine-radius-md);
+  overflow-x: auto;
+}
+
+.math-input-preview .katex-display {
+  margin: 0;
+}
+
+/* Barra de símbolos (ayuda de inserción, común a los tres modos). */
+.math-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.math-toolbar-more {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--mantine-color-dimmed);
+}
+
+/* Panel "Más símbolos" (Popover), por categorías. */
+.math-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+
+.math-panel-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mantine-color-dimmed);
+  margin-bottom: 4px;
+}
+
+.math-panel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.math-toolbar-btn {
+  min-width: 32px;
+  height: 30px;
+  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.math-toolbar-btn:hover:not(:disabled) {
+  background: var(--mantine-color-default-hover);
+}
+
+.math-toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Campo MathLive (modo visual). Chrome oculto vía ::part (receta de matex). */
+.oda-mathfield-host {
+  display: block;
+}
+
+.oda-mathfield {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  font-size: 20px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  --caret-color: var(--mantine-color-text);
+}
+
+.oda-mathfield:focus-within {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.oda-mathfield::part(menu-toggle),
+.oda-mathfield::part(virtual-keyboard-toggle) {
+  display: none !important;
+}
+
+/* --- Syntax tree (análisis sintáctico por constituyentes) --- */
+
+.syntax-grid {
+  display: grid;
+  gap: 6px 4px;
+  align-items: stretch;
+  padding: 1.25rem 0.75rem;
+  background: light-dark(#faf7f1, var(--mantine-color-dark-7));
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  overflow-x: auto;
+}
+
+.syn-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.syn-above {
+  justify-content: flex-end;
+}
+
+.syn-below {
+  justify-content: flex-start;
+}
+
+/* Corchete de colores: barra + patas hacia las palabras. */
+.syn-bracket {
+  height: 11px;
+  border-left: 2px solid;
+  border-right: 2px solid;
+}
+
+.syn-bracket.down {
+  border-top: 2px solid;
+  border-radius: 6px 6px 0 0;
+  margin-top: 3px;
+}
+
+.syn-bracket.up {
+  border-bottom: 2px solid;
+  border-radius: 0 0 6px 6px;
+  margin-bottom: 3px;
+}
+
+.syn-slot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.syn-label {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.syn-label:hover:not(:disabled) {
+  background: var(--mantine-color-default-hover);
+}
+
+.syn-label:disabled {
+  cursor: default;
+}
+
+.syn-label.incorrect {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.syn-empty {
+  color: var(--mantine-color-dimmed);
+  font-weight: 700;
+}
+
+.syn-correct {
+  font-size: 0.72rem;
+  color: var(--mantine-color-green-7);
+}
+
+.syntax-word {
+  text-align: center;
+  padding: 3px 3px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Modo construir: palabras clicables para definir el rango. */
+.syn-word-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.syn-word-btn:hover:not(:disabled) {
+  background: var(--mantine-color-default-hover);
+}
+
+.syn-word-btn.sel {
+  background: color-mix(in srgb, var(--mantine-primary-color-filled) 18%, transparent);
+  border-color: var(--mantine-primary-color-filled);
+}
+
+.syn-word-btn:disabled {
+  cursor: default;
+}
+
+.syn-remove {
+  border: none;
+  background: transparent;
+  color: var(--mantine-color-dimmed);
+  cursor: pointer;
+  font-size: 0.95em;
+  line-height: 1;
+  padding: 0 2px;
+  margin-left: 3px;
+}
+
+.syn-remove:hover {
+  color: var(--mantine-color-red-6);
+}
+
+.syn-mark {
+  font-weight: 700;
+}
+
+.syn-cell.correct .syn-mark {
+  color: var(--mantine-color-green-7);
+}
+
+.syn-cell.incorrect .syn-mark {
+  color: var(--mantine-color-red-7);
+}
+
+/* --- Cloze (pasaje con huecos) --- */
+
+.cloze-passage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cloze-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+.cloze-slot-wrap {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* --- Feedback al comprobar --- */
+
+@keyframes oda-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@keyframes oda-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+.exercise-error {
+  animation: oda-shake 0.34s ease;
+}
+
+.exercise-success {
+  animation: oda-pop 0.4s ease;
+}
+
+@keyframes oda-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Entrada de cada ejercicio al avanzar. */
+.exercise-enter {
+  animation: oda-enter 0.26s ease;
+}
+
+/* Plantita en la práctica: crece al acertar, se marchita al fallar. */
+.practice-plant {
+  display: inline-flex;
+  transform-origin: bottom center;
+}
+
+@keyframes plant-grow {
+  0% { transform: scale(0.5); opacity: 0.35; }
+  55% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes plant-wilt {
+  0% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-9deg); }
+  60% { transform: rotate(7deg); }
+  100% { transform: rotate(0) translateY(2px); opacity: 0.9; }
+}
+
+.practice-plant.grow { animation: plant-grow 0.6s ease; }
+.practice-plant.wilt { animation: plant-wilt 0.65s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-enter,
+  .exercise-success,
+  .exercise-error,
+  .puzzle-token.dragging,
+  .practice-plant.grow,
+  .practice-plant.wilt {
+    animation: none;
+  }
+}

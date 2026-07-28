@@ -1,0 +1,129 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "title": "Fundamentos de algoritmos y estructuras de datos",
+  "path": ["Ciencias de la computación", "Algoritmos"],
+  "meta": {
+    "domain": "computer_science",
+    "description": "Complejidad, ordenamiento y recursión."
+  },
+  "exercises": [
+    {
+      "id": "algo_match_complejidad",
+      "path": ["Complejidad"],
+      "type": "matching",
+      "prompt": "Empareja cada operación con su complejidad temporal en el caso promedio:",
+      "conceptId": "complejidad_temporal",
+      "difficulty": 2,
+      "pairs": [
+        { "id": "p1", "left": "Búsqueda binaria (array ordenado)", "right": "O(log n)" },
+        { "id": "p2", "left": "Búsqueda lineal", "right": "O(n)" },
+        { "id": "p3", "left": "Quicksort", "right": "O(n log n)" },
+        { "id": "p4", "left": "Acceso a un índice de array", "right": "O(1)" },
+        { "id": "p5", "left": "Producto de dos matrices n×n (naïve)", "right": "O(n^3)" }
+      ],
+      "explanation": "Complejidades canónicas; nótese que Quicksort es O(n^2) en el peor caso, no en el promedio."
+    },
+    {
+      "id": "algo_quicksort_orden",
+      "path": ["Ordenamiento"],
+      "type": "sequence_order",
+      "prompt": "Ordena los pasos de una partición de Quicksort (esquema de Lomuto):",
+      "conceptId": "quicksort",
+      "difficulty": 3,
+      "steps": [
+        { "id": "s1", "content": "Elegir el último elemento como pivote." },
+        { "id": "s2", "content": "Recorrer el subarray con un índice de exploración." },
+        { "id": "s3", "content": "Intercambiar hacia la izquierda cada elemento menor que el pivote." },
+        { "id": "s4", "content": "Colocar el pivote en su posición final entre menores y mayores." },
+        { "id": "s5", "content": "Recurrir sobre las dos mitades resultantes." }
+      ],
+      "explanation": "La invariante de Lomuto mantiene los menores a la izquierda del índice de frontera antes de colocar el pivote."
+    },
+    {
+      "id": "algo_factorial_recursion",
+      "path": ["Recursión"],
+      "type": "puzzle_drag",
+      "prompt": "Completa el caso base y el paso recursivo del factorial:",
+      "conceptId": "recursion",
+      "difficulty": 2,
+      "template": "factorial(n) = si n == 0 entonces [[base]] si no [[rec]]",
+      "tokens": ["1", "0", "n * factorial(n-1)", "n + factorial(n-1)", "factorial(n-1)"],
+      "solution": { "base": "1", "rec": "n * factorial(n-1)" },
+      "explanation": "El caso base factorial(0) = 1 detiene la recursión; el paso recursivo multiplica n por el factorial de n-1."
+    },
+    {
+      "id": "algo_mc_estabilidad",
+      "path": ["Ordenamiento"],
+      "type": "multiple_choice",
+      "prompt": "¿Qué algoritmos de ordenamiento son estables? (puede haber varios)",
+      "conceptId": "ordenamiento",
+      "difficulty": 4,
+      "options": [
+        { "id": "a", "content": "Merge sort" },
+        { "id": "b", "content": "Quicksort (in-place estándar)" },
+        { "id": "c", "content": "Insertion sort" },
+        { "id": "d", "content": "Heapsort" }
+      ],
+      "correctOptionIds": ["a", "c"],
+      "explanation": "Merge sort e insertion sort preservan el orden relativo de elementos iguales; el quicksort in-place y el heapsort no son estables."
+    },
+    {
+      "id": "algo_mc_bigo_suma",
+      "path": ["Complejidad"],
+      "type": "multiple_choice",
+      "prompt": "¿A qué se simplifica O(n) + O(n log n) + O(n^2)?",
+      "conceptId": "complejidad_temporal",
+      "difficulty": 2,
+      "options": [
+        { "id": "a", "content": "O(n^2)" },
+        { "id": "b", "content": "O(n log n)" },
+        { "id": "c", "content": "O(n^2 log n)" },
+        { "id": "d", "content": "O(n^4)" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "En una suma de términos, domina el de mayor crecimiento asintótico: O(n^2)."
+    },
+    {
+      "id": "algo_bfs_orden",
+      "path": ["Grafos"],
+      "type": "sequence_order",
+      "prompt": "Ordena los pasos de un recorrido BFS sobre un grafo desde un nodo raíz:",
+      "conceptId": "grafos",
+      "difficulty": 3,
+      "steps": [
+        { "id": "s1", "content": "Encolar el nodo raíz y marcarlo como visitado." },
+        { "id": "s2", "content": "Desencolar el nodo del frente de la cola." },
+        { "id": "s3", "content": "Visitar sus vecinos no marcados y marcarlos." },
+        { "id": "s4", "content": "Encolar esos vecinos recién marcados." },
+        { "id": "s5", "content": "Repetir hasta que la cola quede vacía." }
+      ],
+      "explanation": "BFS usa una cola FIFO y marca al encolar (no al desencolar) para no visitar dos veces el mismo nodo."
+    },
+    {
+      "id": "algo_match_estructuras",
+      "path": ["Estructuras de datos"],
+      "type": "matching",
+      "prompt": "Empareja cada estructura con su política de acceso:",
+      "conceptId": "estructuras_datos",
+      "difficulty": 1,
+      "pairs": [
+        { "id": "p1", "left": "Pila (stack)", "right": "LIFO" },
+        { "id": "p2", "left": "Cola (queue)", "right": "FIFO" },
+        { "id": "p3", "left": "Cola de prioridad", "right": "Mínimo/máximo primero" }
+      ],
+      "explanation": "La política de acceso define qué elemento sale a continuación."
+    },
+    {
+      "id": "algo_invariante_binaria",
+      "path": ["Búsqueda"],
+      "type": "puzzle_drag",
+      "prompt": "Completa la actualización de la búsqueda binaria cuando el objetivo es mayor que el elemento medio:",
+      "conceptId": "busqueda_binaria",
+      "difficulty": 3,
+      "template": "si objetivo > a[mid] entonces lo = [[nuevo_lo]]",
+      "tokens": ["mid + 1", "mid - 1", "mid", "lo + 1"],
+      "solution": { "nuevo_lo": "mid + 1" },
+      "explanation": "Si el objetivo es mayor, está en la mitad derecha; se descarta mid moviendo el límite inferior a mid + 1."
+    }
+  ]
+}

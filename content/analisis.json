@@ -1,0 +1,168 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "analisis-matematico",
+  "title": "Análisis matemático",
+  "path": ["Matemáticas", "Análisis matemático"],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Funciones, límites, derivadas e integrales, con gráficas."
+  },
+  "exercises": [
+    {
+      "id": "ana_mc_periodo",
+      "path": ["Funciones"],
+      "type": "multiple_choice",
+      "prompt": "¿Cuál es el periodo de la función representada?",
+      "conceptId": "funciones_trigonometricas",
+      "difficulty": 1,
+      "figure": {
+        "kind": "plot",
+        "xRange": [-6.5, 6.5],
+        "yRange": [-1.6, 1.6],
+        "series": [{ "fn": "sin(x)", "color": "blue" }]
+      },
+      "options": [
+        { "id": "a", "content": "$2\\pi$" },
+        { "id": "b", "content": "$\\pi$" },
+        { "id": "c", "content": "$4\\pi$" },
+        { "id": "d", "content": "$1$" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "La función $\\sin(x)$ se repite cada $2\\pi$."
+    },
+    {
+      "id": "ana_num_asintota",
+      "path": ["Límites"],
+      "type": "numeric",
+      "prompt": "¿En qué valor de $x$ tiene una asíntota vertical la función $f(x) = 1/x$?",
+      "conceptId": "asintotas",
+      "difficulty": 1,
+      "figure": {
+        "kind": "plot",
+        "xRange": [-5, 5],
+        "yRange": [-5, 5],
+        "series": [{ "fn": "1/x", "color": "blue" }]
+      },
+      "answer": 0,
+      "explanation": "En $x = 0$ el denominador se anula: la función tiende a $\\pm\\infty$. Es una asíntota vertical."
+    },
+    {
+      "id": "ana_num_limite",
+      "path": ["Límites"],
+      "type": "numeric",
+      "prompt": "Observa $f(x) = \\dfrac{\\sin x}{x}$ cerca de $0$. ¿Cuánto vale $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin x}{x}$?",
+      "conceptId": "limites",
+      "difficulty": 2,
+      "figure": {
+        "kind": "plot",
+        "xRange": [-8, 8],
+        "yRange": [-0.5, 1.5],
+        "series": [{ "fn": "sin(x)/x", "color": "blue" }],
+        "markers": [{ "x": 0, "y": 1, "open": true, "color": "orange" }]
+      },
+      "answer": 1,
+      "hint": "La gráfica se acerca a una altura concreta aunque haya un hueco en $x=0$.",
+      "explanation": "Es un límite notable: $\\lim_{x\\to 0} \\frac{\\sin x}{x} = 1$. Hay una discontinuidad evitable (el hueco) en $x=0$."
+    },
+    {
+      "id": "ana_match_derivadas",
+      "path": ["Derivadas"],
+      "type": "matching",
+      "prompt": "Empareja cada función con su derivada:",
+      "conceptId": "derivadas",
+      "difficulty": 2,
+      "pairs": [
+        { "id": "p1", "left": "$x^2$", "right": "$2x$" },
+        { "id": "p2", "left": "$\\sin x$", "right": "$\\cos x$" },
+        { "id": "p3", "left": "$e^x$", "right": "$e^x$" },
+        { "id": "p4", "left": "$\\ln x$", "right": "$\\dfrac{1}{x}$" }
+      ],
+      "explanation": "Derivadas elementales que conviene memorizar."
+    },
+    {
+      "id": "ana_num_minimo",
+      "path": ["Derivadas"],
+      "type": "numeric",
+      "prompt": "La función $f(x) = x^3 - 3x$ tiene un mínimo local en $x > 0$. ¿En qué $x$?",
+      "conceptId": "extremos",
+      "difficulty": 3,
+      "figure": {
+        "kind": "plot",
+        "xRange": [-3, 3],
+        "yRange": [-3, 3],
+        "series": [{ "fn": "x^3 - 3*x", "color": "blue" }],
+        "markers": [
+          { "x": -1, "y": 2, "color": "grape", "label": "máx" },
+          { "x": 1, "y": -2, "color": "orange", "label": "mín" }
+        ]
+      },
+      "answer": 1,
+      "hint": "$f'(x) = 3x^2 - 3 = 0$.",
+      "explanation": "$f'(x) = 3x^2 - 3 = 0 \\Rightarrow x = \\pm 1$. En $x = 1$ hay un mínimo local."
+    },
+    {
+      "id": "ana_deriv_potencia",
+      "path": ["Derivadas"],
+      "type": "derivation",
+      "prompt": "Justifica cada paso al derivar $f(x) = 3x^2 + 2x$:",
+      "conceptId": "reglas_derivacion",
+      "difficulty": 2,
+      "goal": "$f'(x) = 6x + 2$",
+      "justifications": [
+        { "id": "suma", "content": "La derivada de una suma es la suma de derivadas" },
+        { "id": "potencia", "content": "Regla de la potencia: $\\frac{d}{dx}x^n = n x^{n-1}$" },
+        { "id": "lineal", "content": "La derivada de $ax$ es $a$" }
+      ],
+      "rows": [
+        { "id": "r1", "statement": "$f'(x) = \\frac{d}{dx}(3x^2) + \\frac{d}{dx}(2x)$", "justificationId": "suma" },
+        { "id": "r2", "statement": "$\\frac{d}{dx}(3x^2) = 6x$", "justificationId": "potencia" },
+        { "id": "r3", "statement": "$\\frac{d}{dx}(2x) = 2$", "justificationId": "lineal" }
+      ],
+      "explanation": "Derivando término a término: $6x + 2$."
+    },
+    {
+      "id": "ana_text_tangente",
+      "path": ["Derivadas"],
+      "type": "text_input",
+      "prompt": "¿Cómo se llama lo que representa la pendiente de la recta tangente a una curva en un punto?",
+      "conceptId": "derivadas",
+      "difficulty": 1,
+      "answers": ["derivada", "la derivada"],
+      "explanation": "La derivada en un punto es la pendiente de la recta tangente en ese punto."
+    },
+    {
+      "id": "ana_num_integral",
+      "path": ["Integrales"],
+      "type": "numeric",
+      "prompt": "¿Cuánto vale $\\displaystyle\\int_0^2 x \\, dx$ (área bajo $y = x$ entre 0 y 2)?",
+      "conceptId": "integral_definida",
+      "difficulty": 2,
+      "figure": {
+        "kind": "plot",
+        "xRange": [-0.5, 3],
+        "yRange": [-0.5, 3],
+        "series": [{ "fn": "x", "color": "blue" }],
+        "lines": [{ "from": [2, 0], "to": [2, 2], "dashed": true, "color": "orange" }]
+      },
+      "answer": 2,
+      "hint": "El área es un triángulo de base 2 y altura 2.",
+      "explanation": "$\\int_0^2 x\\,dx = \\left[\\frac{x^2}{2}\\right]_0^2 = 2$. Coincide con el área del triángulo: $\\frac{2 \\cdot 2}{2} = 2$."
+    },
+    {
+      "id": "ana_mc_creciente",
+      "path": ["Derivadas"],
+      "type": "multiple_choice",
+      "prompt": "Si $f'(x) > 0$ en un intervalo, ¿qué se puede afirmar de $f$ ahí?",
+      "conceptId": "monotonia",
+      "difficulty": 2,
+      "options": [
+        { "id": "a", "content": "Es creciente" },
+        { "id": "b", "content": "Es decreciente" },
+        { "id": "c", "content": "Tiene un máximo" },
+        { "id": "d", "content": "Es constante" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "Derivada positiva ⇒ función creciente; derivada negativa ⇒ decreciente."
+    }
+  ]
+}

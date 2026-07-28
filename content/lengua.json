@@ -1,0 +1,89 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "lengua-sintaxis",
+  "title": "Gramática y análisis sintáctico",
+  "path": ["Lengua", "Gramática"],
+  "meta": {
+    "domain": "linguistics",
+    "description": "Categorías gramaticales, sintaxis y análisis de oraciones."
+  },
+  "exercises": [
+    {
+      "id": "len_label_pos",
+      "path": ["Análisis morfológico"],
+      "type": "labeling",
+      "prompt": "Etiqueta la categoría gramatical de cada palabra:",
+      "conceptId": "categorias_gramaticales",
+      "difficulty": 2,
+      "labels": [
+        { "id": "det", "content": "Determinante" },
+        { "id": "sus", "content": "Sustantivo" },
+        { "id": "adj", "content": "Adjetivo" },
+        { "id": "ver", "content": "Verbo" }
+      ],
+      "items": [
+        { "id": "w1", "content": "El", "labelId": "det" },
+        { "id": "w2", "content": "gato", "labelId": "sus" },
+        { "id": "w3", "content": "negro", "labelId": "adj" },
+        { "id": "w4", "content": "duerme", "labelId": "ver" }
+      ],
+      "explanation": "«El» determina al sustantivo «gato»; «negro» lo califica (adjetivo); «duerme» es la acción (verbo)."
+    },
+    {
+      "id": "len_text_adverbio",
+      "path": ["Análisis morfológico"],
+      "type": "text_input",
+      "prompt": "¿Qué tipo de palabra es «rápidamente»?",
+      "conceptId": "categorias_gramaticales",
+      "difficulty": 1,
+      "answers": ["adverbio", "un adverbio"],
+      "explanation": "«Rápidamente» modifica al verbo indicando modo: es un adverbio."
+    },
+    {
+      "id": "len_order_oracion",
+      "path": ["Sintaxis"],
+      "type": "sequence_order",
+      "prompt": "Ordena las palabras para formar una oración correcta:",
+      "conceptId": "orden_oracion",
+      "difficulty": 2,
+      "steps": [
+        { "id": "s1", "content": "Ayer" },
+        { "id": "s2", "content": "María" },
+        { "id": "s3", "content": "compró" },
+        { "id": "s4", "content": "un" },
+        { "id": "s5", "content": "libro" }
+      ],
+      "explanation": "Orden habitual: complemento circunstancial + sujeto + verbo + complemento directo."
+    },
+    {
+      "id": "len_mc_sujeto",
+      "path": ["Sintaxis"],
+      "type": "multiple_choice",
+      "prompt": "En la oración «El perro ladra fuerte», ¿cuál es el sujeto?",
+      "conceptId": "sujeto_predicado",
+      "difficulty": 2,
+      "options": [
+        { "id": "a", "content": "El perro" },
+        { "id": "b", "content": "ladra" },
+        { "id": "c", "content": "fuerte" },
+        { "id": "d", "content": "ladra fuerte" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "El sujeto es «el perro» (de quién se dice algo); «ladra fuerte» es el predicado."
+    },
+    {
+      "id": "len_match_funciones",
+      "path": ["Sintaxis"],
+      "type": "matching",
+      "prompt": "Empareja cada función sintáctica con su definición:",
+      "conceptId": "funciones_sintacticas",
+      "difficulty": 3,
+      "pairs": [
+        { "id": "suj", "left": "Sujeto", "right": "De quién o de qué se dice algo" },
+        { "id": "pred", "left": "Predicado", "right": "Lo que se dice del sujeto" },
+        { "id": "cd", "left": "Complemento directo", "right": "Recibe directamente la acción del verbo" }
+      ],
+      "explanation": "Sujeto y predicado son los dos constituyentes básicos de la oración; el CD completa el significado del verbo."
+    }
+  ]
+}

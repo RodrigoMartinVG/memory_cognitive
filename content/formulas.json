@@ -1,0 +1,1114 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "formulas",
+  "title": "Fórmulas, definiciones y teoremas",
+  "path": [
+    "Matemáticas",
+    "Fórmulas y teoremas"
+  ],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Reconstrucción activa de fórmulas (huecos dentro de la propia expresión), definiciones difíciles, enunciados de teoremas y demostraciones en análisis, álgebra lineal, probabilidad y topología."
+  },
+  "theory": [
+    {
+      "id": "t_reconstruir",
+      "title": "Reconstruir fórmulas",
+      "body": [
+        {
+          "kind": "text",
+          "content": "Memorizar de verdad una fórmula es poder **reconstruirla**, no solo reconocerla. En estos ejercicios arrastras cada pieza a su hueco **dentro** de la propia fórmula: numeradores, límites de integración, exponentes, subíndices…"
+        },
+        {
+          "kind": "text",
+          "content": "El banco incluye **distractores** (piezas parecidas pero incorrectas) para que la reconstrucción sea activa: hay que producir la respuesta, no solo elegir la que 'suena bien'."
+        }
+      ]
+    },
+    {
+      "id": "t_analisis",
+      "title": "Análisis y cálculo",
+      "path": [
+        "Análisis"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "El **Teorema Fundamental del Cálculo** conecta derivación e integración:"
+        },
+        {
+          "kind": "math",
+          "content": "\\int_a^b f'(x)\\,dx = f(b) - f(a)"
+        },
+        {
+          "kind": "text",
+          "content": "La **derivada** es un límite de cocientes incrementales; la definición **ε-δ** de límite formaliza la idea de 'acercarse'. El **Teorema del Valor Medio** garantiza un punto donde la pendiente instantánea iguala a la media."
+        }
+      ]
+    },
+    {
+      "id": "t_lineal",
+      "title": "Álgebra lineal",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Un **autovector** $\\mathbf{v}\\ne\\mathbf{0}$ cumple $A\\mathbf{v} = \\lambda\\mathbf{v}$: la transformación solo lo escala. El **teorema rango-nulidad** relaciona el núcleo y la imagen de una aplicación lineal $T: V \\to W$:"
+        },
+        {
+          "kind": "math",
+          "content": "\\dim\\ker T + \\dim\\operatorname{im} T = \\dim V"
+        },
+        {
+          "kind": "text",
+          "content": "La **desigualdad de Cauchy-Schwarz** acota el producto interno por el producto de las normas."
+        }
+      ]
+    },
+    {
+      "id": "t_probabilidad",
+      "title": "Probabilidad y estadística",
+      "path": [
+        "Probabilidad"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "El **teorema de Bayes** invierte una probabilidad condicional:"
+        },
+        {
+          "kind": "math",
+          "content": "P(A\\mid B) = \\frac{P(B\\mid A)\\,P(A)}{P(B)}"
+        },
+        {
+          "kind": "text",
+          "content": "La **varianza** mide la dispersión: $\\operatorname{Var}(X) = E[X^2] - (E[X])^2$. El **Teorema Central del Límite** explica por qué la distribución **normal** aparece por todas partes."
+        }
+      ]
+    },
+    {
+      "id": "t_topologia",
+      "title": "Topología",
+      "path": [
+        "Topología"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Una **topología** sobre $X$ es una familia de 'abiertos' que contiene a $\\emptyset$ y $X$, cerrada por uniones arbitrarias e intersecciones finitas."
+        },
+        {
+          "kind": "text",
+          "content": "La **continuidad** se define sin distancias: $f$ es continua si la **preimagen** de todo abierto es abierta. Un espacio es **compacto** si de todo cubrimiento abierto se extrae un subcubrimiento finito."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "for_tfc",
+      "path": [
+        "Análisis"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el Teorema Fundamental del Cálculo:",
+      "latex": "\\int_a^b f'(x)\\,dx = [[fb]] - [[fa]]",
+      "tokens": [
+        "$f(b)$",
+        "$f(a)$",
+        "$F(b)$",
+        "$f'(a)$"
+      ],
+      "solution": {
+        "fb": "$f(b)$",
+        "fa": "$f(a)$"
+      },
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_analisis",
+        "t_reconstruir"
+      ],
+      "explanation": "La integral de la derivada recupera la función: $f(b) - f(a)$."
+    },
+    {
+      "id": "for_derivada",
+      "path": [
+        "Análisis"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la definición de derivada como límite:",
+      "latex": "f'(x) = \\lim_{h \\to 0} \\dfrac{[[num]]}{[[den]]}",
+      "tokens": [
+        "$f(x+h) - f(x)$",
+        "$f(x) - f(x+h)$",
+        "$h$",
+        "$2h$"
+      ],
+      "solution": {
+        "num": "$f(x+h) - f(x)$",
+        "den": "$h$"
+      },
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "requires": [
+        "for_tfc"
+      ],
+      "explanation": "Cociente incremental $\\dfrac{f(x+h)-f(x)}{h}$ cuando $h\\to 0$."
+    },
+    {
+      "id": "for_cadena",
+      "path": [
+        "Análisis"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la regla de la cadena:",
+      "latex": "(f \\circ g)'(x) = [[a]] \\cdot [[b]]",
+      "tokens": [
+        "$f'(g(x))$",
+        "$g'(x)$",
+        "$f'(x)$",
+        "$g'(g(x))$"
+      ],
+      "solution": {
+        "a": "$f'(g(x))$",
+        "b": "$g'(x)$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "requires": [
+        "for_derivada"
+      ],
+      "commutativeGroups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "explanation": "Derivada de la compuesta: $f'(g(x))\\cdot g'(x)$."
+    },
+    {
+      "id": "for_tvm",
+      "path": [
+        "Análisis"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el enunciado del Teorema del Valor Medio (existe $c\\in(a,b)$ con):",
+      "latex": "f'(c) = \\dfrac{[[fb]] - [[fa]]}{[[bb]] - [[aa]]}",
+      "tokens": [
+        "$f(b)$",
+        "$f(a)$",
+        "$b$",
+        "$a$",
+        "$f'(b)$",
+        "$c$"
+      ],
+      "solution": {
+        "fb": "$f(b)$",
+        "fa": "$f(a)$",
+        "bb": "$b$",
+        "aa": "$a$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "requires": [
+        "for_derivada"
+      ],
+      "explanation": "La pendiente instantánea en $c$ iguala a la pendiente media $\\dfrac{f(b)-f(a)}{b-a}$."
+    },
+    {
+      "id": "for_limite_eps",
+      "path": [
+        "Análisis"
+      ],
+      "type": "cloze",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "requires": [
+        "for_derivada"
+      ],
+      "prompt": "Completa la definición ε-δ de límite:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Decimos que $\\lim_{x\\to a} f(x) = L$ si para todo [[eps]] existe [[delta]] tal que:"
+        },
+        {
+          "kind": "math",
+          "content": "0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon"
+        }
+      ],
+      "tokens": [
+        "$\\varepsilon > 0$",
+        "$\\delta > 0$",
+        "$N \\in \\mathbb{N}$",
+        "$M > 0$"
+      ],
+      "solution": {
+        "eps": "$\\varepsilon > 0$",
+        "delta": "$\\delta > 0$"
+      },
+      "explanation": "Para cada margen $\\varepsilon>0$ hay un $\\delta>0$ que fuerza a $f(x)$ a estar a menos de $\\varepsilon$ de $L$."
+    },
+    {
+      "id": "for_primos",
+      "path": [
+        "Análisis"
+      ],
+      "type": "sequence_order",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "prompt": "Ordena la demostración de Euclides de que hay infinitos primos:",
+      "steps": [
+        {
+          "id": "s1",
+          "content": "Supongamos que solo hay finitos primos $p_1, \\dots, p_n$."
+        },
+        {
+          "id": "s2",
+          "content": "Formamos $N = p_1 p_2 \\cdots p_n + 1$."
+        },
+        {
+          "id": "s3",
+          "content": "Ningún $p_i$ divide a $N$ (deja resto $1$)."
+        },
+        {
+          "id": "s4",
+          "content": "Luego $N$ tiene un factor primo nuevo: contradicción."
+        }
+      ],
+      "explanation": "El número $N$ construido no es divisible por ninguno de los primos supuestos, así que debe existir uno más."
+    },
+    {
+      "id": "for_autovalor",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la ecuación de autovalores (con $\\mathbf{v}\\ne\\mathbf{0}$):",
+      "latex": "A\\mathbf{v} = [[lam]]\\,[[vv]]",
+      "tokens": [
+        "$\\lambda$",
+        "$\\mathbf{v}$",
+        "$A$",
+        "$\\mathbf{0}$"
+      ],
+      "solution": {
+        "lam": "$\\lambda$",
+        "vv": "$\\mathbf{v}$"
+      },
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_lineal",
+        "t_reconstruir"
+      ],
+      "explanation": "$A$ solo escala al autovector: $A\\mathbf{v} = \\lambda\\mathbf{v}$."
+    },
+    {
+      "id": "for_rango_nulidad",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el teorema del rango-nulidad para $T: V \\to W$:",
+      "latex": "\\dim\\ker T + [[a]] = [[b]]",
+      "tokens": [
+        "$\\dim\\operatorname{im} T$",
+        "$\\dim V$",
+        "$\\dim W$",
+        "$\\operatorname{rank} A$"
+      ],
+      "solution": {
+        "a": "$\\dim\\operatorname{im} T$",
+        "b": "$\\dim V$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_lineal"
+      ],
+      "requires": [
+        "for_autovalor"
+      ],
+      "explanation": "Nulidad más rango igualan la dimensión del **dominio** $V$."
+    },
+    {
+      "id": "for_cauchy_schwarz",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la desigualdad de Cauchy-Schwarz:",
+      "latex": "\\lvert \\langle u, v \\rangle \\rvert \\le [[a]]\\,[[b]]",
+      "tokens": [
+        "$\\lVert u \\rVert$",
+        "$\\lVert v \\rVert$",
+        "$\\langle u, u \\rangle$",
+        "$\\lVert u+v \\rVert$"
+      ],
+      "solution": {
+        "a": "$\\lVert u \\rVert$",
+        "b": "$\\lVert v \\rVert$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_lineal"
+      ],
+      "requires": [
+        "for_autovalor"
+      ],
+      "commutativeGroups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "explanation": "El producto interno se acota por el producto de normas: $|\\langle u,v\\rangle|\\le \\lVert u\\rVert\\,\\lVert v\\rVert$."
+    },
+    {
+      "id": "for_det2",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el determinante de una matriz $2\\times 2$:",
+      "latex": "\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = [[x]] - [[y]]",
+      "tokens": [
+        "$ad$",
+        "$bc$",
+        "$ab$",
+        "$cd$"
+      ],
+      "solution": {
+        "x": "$ad$",
+        "y": "$bc$"
+      },
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_lineal"
+      ],
+      "explanation": "Diagonal principal menos secundaria: $ad - bc$."
+    },
+    {
+      "id": "for_espacio_vectorial",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "cloze",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_lineal"
+      ],
+      "requires": [
+        "for_autovalor"
+      ],
+      "prompt": "Completa propiedades de un espacio vectorial $V$ sobre un cuerpo $K$:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "La suma es conmutativa y asociativa, existe el vector neutro [[a]], y el producto por escalares cumple $1\\cdot v =$ [[b]] y la [[c]] respecto de la suma."
+        }
+      ],
+      "tokens": [
+        "$\\mathbf{0}$",
+        "$v$",
+        "distributividad",
+        "$0$",
+        "conmutatividad"
+      ],
+      "solution": {
+        "a": "$\\mathbf{0}$",
+        "b": "$v$",
+        "c": "distributividad"
+      },
+      "explanation": "El neutro es $\\mathbf{0}$, el escalar $1$ actúa como identidad y el producto distribuye sobre la suma."
+    },
+    {
+      "id": "for_autovector_escalar",
+      "path": [
+        "Álgebra lineal"
+      ],
+      "type": "derivation",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_lineal"
+      ],
+      "requires": [
+        "for_autovalor"
+      ],
+      "prompt": "Justifica que si $\\mathbf{v}$ es autovector de $A$, también lo es $c\\mathbf{v}$ (mismo $\\lambda$):",
+      "goal": "$A(c\\mathbf{v}) = \\lambda(c\\mathbf{v})$",
+      "justifications": [
+        {
+          "id": "lin",
+          "content": "Linealidad de $A$"
+        },
+        {
+          "id": "auto",
+          "content": "$A\\mathbf{v} = \\lambda\\mathbf{v}$ (v es autovector)"
+        },
+        {
+          "id": "reord",
+          "content": "Reordeno los escalares"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "statement": "$A(c\\mathbf{v}) = c\\,A\\mathbf{v}$",
+          "justificationId": "lin"
+        },
+        {
+          "id": "r2",
+          "statement": "$c\\,A\\mathbf{v} = c\\,\\lambda\\mathbf{v}$",
+          "justificationId": "auto"
+        },
+        {
+          "id": "r3",
+          "statement": "$c\\lambda\\mathbf{v} = \\lambda(c\\mathbf{v})$",
+          "justificationId": "reord"
+        }
+      ],
+      "explanation": "Por linealidad se saca el escalar, se usa que $\\mathbf{v}$ es autovector y se reordena."
+    },
+    {
+      "id": "for_bayes",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el teorema de Bayes:",
+      "latex": "P(A\\mid B) = \\dfrac{[[num]]}{[[den]]}",
+      "tokens": [
+        "$P(B\\mid A)\\,P(A)$",
+        "$P(B)$",
+        "$P(A)$",
+        "$P(A\\mid B)\\,P(B)$"
+      ],
+      "solution": {
+        "num": "$P(B\\mid A)\\,P(A)$",
+        "den": "$P(B)$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_probabilidad",
+        "t_reconstruir"
+      ],
+      "explanation": "Invierte el condicionamiento usando $P(A\\cap B)=P(B\\mid A)P(A)$."
+    },
+    {
+      "id": "for_varianza",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la fórmula de la varianza:",
+      "latex": "\\operatorname{Var}(X) = [[a]] - [[b]]",
+      "tokens": [
+        "$E[X^2]$",
+        "$(E[X])^2$",
+        "$E[X]$",
+        "$E[(X-\\mu)]$"
+      ],
+      "solution": {
+        "a": "$E[X^2]$",
+        "b": "$(E[X])^2$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "requires": [
+        "for_bayes"
+      ],
+      "explanation": "$\\operatorname{Var}(X) = E[X^2] - (E[X])^2$: media de los cuadrados menos cuadrado de la media."
+    },
+    {
+      "id": "for_normal",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la densidad de la distribución normal $N(\\mu, \\sigma^2)$:",
+      "latex": "f(x) = \\dfrac{1}{[[a]]}\\, e^{[[b]]}",
+      "tokens": [
+        "$\\sigma\\sqrt{2\\pi}$",
+        "$-\\frac{(x-\\mu)^2}{2\\sigma^2}$",
+        "$\\sqrt{2\\pi}$",
+        "$-\\frac{x^2}{2}$"
+      ],
+      "solution": {
+        "a": "$\\sigma\\sqrt{2\\pi}$",
+        "b": "$-\\frac{(x-\\mu)^2}{2\\sigma^2}$"
+      },
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "requires": [
+        "for_varianza"
+      ],
+      "explanation": "Constante de normalización $\\sigma\\sqrt{2\\pi}$ y exponente $-\\frac{(x-\\mu)^2}{2\\sigma^2}$."
+    },
+    {
+      "id": "for_esperanza",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la esperanza de una variable discreta:",
+      "latex": "E[X] = \\sum_i [[a]]\\,[[b]]",
+      "tokens": [
+        "$x_i$",
+        "$p_i$",
+        "$x_i^2$",
+        "$\\mu$"
+      ],
+      "solution": {
+        "a": "$x_i$",
+        "b": "$p_i$"
+      },
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "commutativeGroups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "explanation": "Media ponderada: cada valor $x_i$ por su probabilidad $p_i$."
+    },
+    {
+      "id": "for_sigma_algebra",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "cloze",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "requires": [
+        "for_bayes"
+      ],
+      "prompt": "Completa la definición de σ-álgebra sobre un conjunto $X$:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Una $\\sigma$-álgebra $\\mathcal{F}$ es una familia de subconjuntos de $X$ que contiene a [[a]], es cerrada por [[b]] y cerrada por [[c]]."
+        }
+      ],
+      "tokens": [
+        "$X$",
+        "complemento",
+        "uniones numerables",
+        "intersección de dos",
+        "$\\emptyset$ solamente"
+      ],
+      "solution": {
+        "a": "$X$",
+        "b": "complemento",
+        "c": "uniones numerables"
+      },
+      "explanation": "Contiene el total $X$ y es estable bajo complementos y uniones numerables (de ahí 'σ')."
+    },
+    {
+      "id": "for_bayes_deriv",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "derivation",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "requires": [
+        "for_bayes"
+      ],
+      "prompt": "Deduce el teorema de Bayes a partir de la probabilidad condicional:",
+      "goal": "$P(A\\mid B) = \\dfrac{P(B\\mid A)\\,P(A)}{P(B)}$",
+      "justifications": [
+        {
+          "id": "def",
+          "content": "Definición de probabilidad condicional"
+        },
+        {
+          "id": "simetria",
+          "content": "La intersección es simétrica y $P(B\\cap A)=P(B\\mid A)P(A)$"
+        },
+        {
+          "id": "sustituir",
+          "content": "Sustituyo el numerador"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "statement": "$P(A\\mid B) = \\dfrac{P(A\\cap B)}{P(B)}$",
+          "justificationId": "def"
+        },
+        {
+          "id": "r2",
+          "statement": "$P(A\\cap B) = P(B\\mid A)\\,P(A)$",
+          "justificationId": "simetria"
+        },
+        {
+          "id": "r3",
+          "statement": "$P(A\\mid B) = \\dfrac{P(B\\mid A)\\,P(A)}{P(B)}$",
+          "justificationId": "sustituir"
+        }
+      ],
+      "explanation": "Se parte de la definición, se reescribe la intersección y se sustituye."
+    },
+    {
+      "id": "for_tcl",
+      "path": [
+        "Probabilidad"
+      ],
+      "type": "cloze",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_probabilidad"
+      ],
+      "requires": [
+        "for_varianza"
+      ],
+      "prompt": "Completa el enunciado del Teorema Central del Límite:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Para $X_i$ independientes e idénticamente distribuidas con media $\\mu$ y varianza $\\sigma^2$, la media muestral estandarizada dividiendo por [[a]] converge en distribución a una [[b]]:"
+        },
+        {
+          "kind": "math",
+          "content": "\\frac{\\bar X_n - \\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{\\ d\\ } N(0, 1)"
+        }
+      ],
+      "tokens": [
+        "$\\sigma/\\sqrt{n}$",
+        "normal estándar",
+        "$\\sigma^2$",
+        "distribución uniforme"
+      ],
+      "solution": {
+        "a": "$\\sigma/\\sqrt{n}$",
+        "b": "normal estándar"
+      },
+      "explanation": "Al estandarizar con $\\sigma/\\sqrt{n}$, la media converge a la normal estándar $N(0,1)$."
+    },
+    {
+      "id": "for_topologia_axiomas",
+      "path": [
+        "Topología"
+      ],
+      "type": "cloze",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_topologia",
+        "t_reconstruir"
+      ],
+      "prompt": "Completa la definición de espacio topológico:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Una topología $\\tau$ sobre $X$ es una familia de subconjuntos (los abiertos) tal que [[a]] y $X$ pertenecen a $\\tau$, y $\\tau$ es cerrada por [[b]] y por [[c]]."
+        }
+      ],
+      "tokens": [
+        "$\\emptyset$",
+        "uniones arbitrarias",
+        "intersecciones finitas",
+        "complementos",
+        "uniones numerables"
+      ],
+      "solution": {
+        "a": "$\\emptyset$",
+        "b": "uniones arbitrarias",
+        "c": "intersecciones finitas"
+      },
+      "explanation": "Los abiertos incluyen $\\emptyset$ y $X$, y se cierran por uniones cualesquiera e intersecciones finitas."
+    },
+    {
+      "id": "for_continuidad",
+      "path": [
+        "Topología"
+      ],
+      "type": "cloze",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_topologia"
+      ],
+      "requires": [
+        "for_topologia_axiomas"
+      ],
+      "prompt": "Completa la definición topológica de continuidad de $f: X \\to Y$:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "$f$ es continua si y solo si la [[a]] de todo conjunto [[b]] de $Y$ es un conjunto [[c]] de $X$."
+        }
+      ],
+      "tokens": [
+        "preimagen",
+        "abierto",
+        "abierto",
+        "imagen",
+        "cerrado"
+      ],
+      "solution": {
+        "a": "preimagen",
+        "b": "abierto",
+        "c": "abierto"
+      },
+      "explanation": "Continuidad sin distancias: $f^{-1}(U)$ es abierto en $X$ para todo abierto $U$ de $Y$."
+    },
+    {
+      "id": "for_compacidad",
+      "path": [
+        "Topología"
+      ],
+      "type": "cloze",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_topologia"
+      ],
+      "requires": [
+        "for_topologia_axiomas"
+      ],
+      "prompt": "Completa la definición de compacidad:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Un espacio $X$ es compacto si todo [[a]] de $X$ admite un [[b]]."
+        }
+      ],
+      "tokens": [
+        "cubrimiento abierto",
+        "subcubrimiento finito",
+        "cubrimiento finito",
+        "punto de acumulación"
+      ],
+      "solution": {
+        "a": "cubrimiento abierto",
+        "b": "subcubrimiento finito"
+      },
+      "explanation": "De todo cubrimiento por abiertos se extrae uno finito que sigue cubriendo."
+    },
+    {
+      "id": "for_hausdorff",
+      "path": [
+        "Topología"
+      ],
+      "type": "multiple_choice",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_topologia"
+      ],
+      "requires": [
+        "for_topologia_axiomas"
+      ],
+      "prompt": "¿Qué caracteriza a un espacio de Hausdorff ($T_2$)?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Dos puntos distintos se separan por abiertos disjuntos"
+        },
+        {
+          "id": "b",
+          "content": "Todo cubrimiento abierto tiene subcubrimiento finito"
+        },
+        {
+          "id": "c",
+          "content": "Es unión de conexos"
+        },
+        {
+          "id": "d",
+          "content": "Todo subconjunto es abierto"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "En un Hausdorff, puntos distintos $x\\ne y$ tienen entornos abiertos disjuntos."
+    },
+    {
+      "id": "for_compacto_continuo",
+      "path": [
+        "Topología"
+      ],
+      "type": "sequence_order",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_topologia"
+      ],
+      "requires": [
+        "for_continuidad",
+        "for_compacidad"
+      ],
+      "prompt": "Ordena la demostración de que la imagen continua de un compacto es compacta:",
+      "steps": [
+        {
+          "id": "s1",
+          "content": "Sea $f: X\\to Y$ continua con $X$ compacto; tomamos un cubrimiento abierto de $f(X)$."
+        },
+        {
+          "id": "s2",
+          "content": "Sus preimágenes por $f$ son abiertas (continuidad) y cubren $X$."
+        },
+        {
+          "id": "s3",
+          "content": "Por compacidad de $X$, basta un subcubrimiento finito."
+        },
+        {
+          "id": "s4",
+          "content": "Las imágenes de esos finitos abiertos cubren $f(X)$: subcubrimiento finito."
+        }
+      ],
+      "explanation": "Se tira del cubrimiento hacia $X$ por preimágenes, se usa la compacidad de $X$ y se empuja de vuelta."
+    },
+    {
+      "id": "for_binomio",
+      "path": [
+        "Construcción avanzada"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el teorema del binomio:",
+      "latex": "(x+y)^n = \\sum_{k=0}^{[[ub]]} \\binom{n}{[[lk]]}\\, x^{[[e1]]}\\, y^{[[e2]]}",
+      "tokens": [
+        "$n$",
+        "$k$",
+        "$k$",
+        "$n-k$",
+        "$n+k$",
+        "$2k$"
+      ],
+      "solution": {
+        "ub": "$n$",
+        "lk": "$k$",
+        "e1": "$n-k$",
+        "e2": "$k$"
+      },
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "explanation": "$\\sum_{k=0}^{n}\\binom{n}{k}x^{n-k}y^{k}$: el índice llega hasta $n$ y los exponentes de $x$ e $y$ suman $n$."
+    },
+    {
+      "id": "for_cuadratica",
+      "path": [
+        "Construcción avanzada"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la fórmula cuadrática (raíces de $ax^2+bx+c=0$):",
+      "latex": "x = \\dfrac{-b \\pm \\sqrt{[[disc]]}}{[[den]]}",
+      "tokens": [
+        "$b^2 - 4ac$",
+        "$2a$",
+        "$b^2 + 4ac$",
+        "$4ac$",
+        "$a$"
+      ],
+      "solution": {
+        "disc": "$b^2 - 4ac$",
+        "den": "$2a$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "explanation": "Discriminante $b^2-4ac$ bajo la raíz y $2a$ en el denominador."
+    },
+    {
+      "id": "for_partes",
+      "path": [
+        "Construcción avanzada"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la fórmula de integración por partes:",
+      "latex": "\\int u\\,dv = uv - \\int [[a]]\\,[[b]]",
+      "tokens": [
+        "$v$",
+        "$du$",
+        "$u$",
+        "$dv$"
+      ],
+      "solution": {
+        "a": "$v$",
+        "b": "$du$"
+      },
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "explanation": "$\\int u\\,dv = uv - \\int v\\,du$: se intercambian los papeles de $u$ y $v$."
+    },
+    {
+      "id": "for_gaussiana",
+      "path": [
+        "Construcción avanzada"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye el valor de la integral gaussiana:",
+      "latex": "\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{[[a]]}",
+      "tokens": [
+        "$\\pi$",
+        "$2\\pi$",
+        "$\\pi/2$",
+        "$e$"
+      ],
+      "solution": {
+        "a": "$\\pi$"
+      },
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "explanation": "La integral gaussiana vale $\\sqrt{\\pi}$."
+    },
+    {
+      "id": "for_longitud_arco",
+      "path": [
+        "Construcción avanzada"
+      ],
+      "type": "formula",
+      "prompt": "Reconstruye la longitud de arco de $y=f(x)$ en $[a,b]$:",
+      "latex": "L = \\int_a^b \\sqrt{1 + [[e]]}\\,dx",
+      "tokens": [
+        "$\\left(f'(x)\\right)^2$",
+        "$f'(x)$",
+        "$f''(x)$",
+        "$\\left(f(x)\\right)^2$"
+      ],
+      "solution": {
+        "e": "$\\left(f'(x)\\right)^2$"
+      },
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "requires": [
+        "for_partes"
+      ],
+      "explanation": "$L = \\int_a^b \\sqrt{1 + (f'(x))^2}\\,dx$: bajo la raíz va la derivada al cuadrado."
+    },
+    {
+      "id": "mi_pitagoras",
+      "path": [
+        "Escribir fórmula"
+      ],
+      "type": "math_input",
+      "answers": [
+        "a^2 + b^2 = c^2",
+        "c^2 = a^2 + b^2"
+      ],
+      "prompt": "Escribe en LaTeX el teorema de Pitágoras (relación entre catetos $a$, $b$ e hipotenusa $c$):",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "hint": "Usa `^` para las potencias: `a^2 + b^2 = c^2`.",
+      "explanation": "$a^2 + b^2 = c^2$."
+    },
+    {
+      "id": "mi_cuadratica",
+      "path": [
+        "Escribir fórmula"
+      ],
+      "type": "math_input",
+      "answers": [
+        "x = \\dfrac{-b \\pm \\sqrt{b^2-4ac}}{2a}"
+      ],
+      "prompt": "Escribe en LaTeX la fórmula cuadrática (raíces de $ax^2+bx+c=0$):",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "requires": [
+        "mi_pitagoras"
+      ],
+      "expectedForm": "x = \\square",
+      "symbols": [
+        "frac",
+        "sqrt",
+        "pm",
+        "pow"
+      ],
+      "hint": "Fracción con `\\dfrac{...}{...}` y raíz con `\\sqrt{...}`; el ± es `\\pm`. En ASCII: `x = (-b +- sqrt(b^2-4ac))/(2a)`.",
+      "explanation": "$x = \\dfrac{-b \\pm \\sqrt{b^2-4ac}}{2a}$."
+    },
+    {
+      "id": "mi_euler",
+      "path": [
+        "Escribir fórmula"
+      ],
+      "type": "math_input",
+      "answers": [
+        "e^{i\\pi} + 1 = 0"
+      ],
+      "prompt": "Escribe en LaTeX la identidad de Euler:",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "requires": [
+        "mi_pitagoras"
+      ],
+      "hint": "Exponente con llaves: `e^{i\\pi}`.",
+      "explanation": "$e^{i\\pi} + 1 = 0$."
+    },
+    {
+      "id": "mi_derivada_pot",
+      "path": [
+        "Escribir fórmula"
+      ],
+      "type": "math_input",
+      "answers": [
+        "n x^{n-1}",
+        "n\\,x^{n-1}"
+      ],
+      "prompt": "Escribe en LaTeX la derivada de $x^n$:",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "requires": [
+        "mi_pitagoras"
+      ],
+      "hint": "El exponente es `n-1`: `n x^{n-1}`.",
+      "explanation": "$\\dfrac{d}{dx}x^n = n x^{n-1}$."
+    },
+    {
+      "id": "mi_gaussiana",
+      "path": [
+        "Escribir fórmula"
+      ],
+      "type": "math_input",
+      "answers": [
+        "\\sqrt{\\pi}"
+      ],
+      "prompt": "Escribe en LaTeX el valor de la integral gaussiana $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx$:",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_reconstruir"
+      ],
+      "requires": [
+        "mi_cuadratica"
+      ],
+      "hint": "Es una raíz: `\\sqrt{\\pi}`.",
+      "explanation": "$\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}$."
+    }
+  ]
+}

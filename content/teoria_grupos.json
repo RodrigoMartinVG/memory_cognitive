@@ -1,0 +1,233 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "title": "Introducción a la teoría de grupos",
+  "path": ["Matemáticas", "Álgebra abstracta", "Teoría de grupos"],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Axiomas, subgrupos, teorema de Lagrange y homomorfismos."
+  },
+  "exercises": [
+    {
+      "id": "grp_def_axiomas",
+      "path": ["Definiciones"],
+      "type": "puzzle_drag",
+      "prompt": "Completa los axiomas que definen un grupo $(G, *)$:",
+      "conceptId": "definicion_grupo",
+      "difficulty": 2,
+      "template": "La operación es cerrada, [[a]], existe un elemento [[b]] y cada elemento tiene su [[c]].",
+      "tokens": ["asociativa", "conmutativa", "neutro", "inverso"],
+      "solution": { "a": "asociativa", "b": "neutro", "c": "inverso" },
+      "explanation": "Los cuatro axiomas de grupo son: clausura, asociatividad, existencia de neutro y existencia de inverso. La conmutatividad NO se exige (eso sería un grupo abeliano)."
+    },
+    {
+      "id": "grp_match_axiomas",
+      "path": ["Definiciones"],
+      "type": "matching",
+      "prompt": "Empareja cada axioma con su enunciado formal:",
+      "conceptId": "definicion_grupo",
+      "difficulty": 2,
+      "pairs": [
+        { "id": "clausura", "left": "Clausura", "right": "$a * b \\in G$" },
+        { "id": "asoc", "left": "Asociatividad", "right": "$(a * b) * c = a * (b * c)$" },
+        { "id": "neutro", "left": "Elemento neutro", "right": "$\\exists\\, e:\\; e * a = a * e = a$" },
+        { "id": "inverso", "left": "Elemento inverso", "right": "$\\forall a\\, \\exists\\, a^{-1}:\\; a * a^{-1} = e$" }
+      ],
+      "explanation": "Cada axioma se expresa como una condición sobre la operación y sus elementos."
+    },
+    {
+      "id": "grp_label_estructuras",
+      "path": ["Definiciones"],
+      "type": "labeling",
+      "prompt": "Clasifica cada estructura según si es un grupo con la operación indicada:",
+      "conceptId": "definicion_grupo",
+      "difficulty": 3,
+      "labels": [
+        { "id": "grupo", "content": "Grupo" },
+        { "id": "no", "content": "No es grupo" }
+      ],
+      "items": [
+        { "id": "z_suma", "content": "$(\\mathbb{Z}, +)$", "labelId": "grupo" },
+        { "id": "n_suma", "content": "$(\\mathbb{N}, +)$", "labelId": "no" },
+        { "id": "z_prod", "content": "$(\\mathbb{Z}, \\cdot)$", "labelId": "no" },
+        { "id": "q_prod", "content": "$(\\mathbb{Q} \\setminus \\{0\\}, \\cdot)$", "labelId": "grupo" },
+        { "id": "r_suma", "content": "$(\\mathbb{R}, +)$", "labelId": "grupo" }
+      ],
+      "explanation": "$(\\mathbb{N}, +)$ no tiene inversos y $(\\mathbb{Z}, \\cdot)$ tampoco (salvo $\\pm 1$); por eso no son grupos. Quitar el $0$ del producto en $\\mathbb{Q}$ sí da un grupo."
+    },
+    {
+      "id": "grp_proof_neutro_unico",
+      "path": ["Demostraciones"],
+      "type": "sequence_order",
+      "prompt": "Ordena la demostración de que el elemento neutro de un grupo es único:",
+      "conceptId": "unicidad_neutro",
+      "difficulty": 3,
+      "steps": [
+        { "id": "s1", "content": "Supongamos que $e$ y $e'$ son ambos elementos neutros." },
+        { "id": "s2", "content": "Como $e$ es neutro, $e * e' = e'$." },
+        { "id": "s3", "content": "Como $e'$ es neutro, $e * e' = e$." },
+        { "id": "s4", "content": "Igualando ambas expresiones, $e = e'$." }
+      ],
+      "interchangeableGroups": [["s2", "s3"]],
+      "explanation": "Se evalúa el mismo producto $e * e'$ usando cada hipótesis por separado y se igualan los resultados. El orden de esos dos pasos es indistinto."
+    },
+    {
+      "id": "grp_subgroup_test",
+      "path": ["Subgrupos"],
+      "type": "puzzle_drag",
+      "prompt": "Completa el criterio del subgrupo: $H \\le G$ si $H \\neq \\emptyset$ y para todo $a, b \\in H$...",
+      "conceptId": "criterio_subgrupo",
+      "difficulty": 3,
+      "template": "se cumple que [[x]] $\\in H$.",
+      "tokens": ["$ab^{-1}$", "$a + b$", "$ab$", "$a^{-1} b^{-1}$"],
+      "solution": { "x": "$ab^{-1}$" },
+      "explanation": "El criterio de un paso: $H$ es subgrupo si es no vacío y cerrado bajo $ab^{-1}$; eso garantiza a la vez clausura e inversos."
+    },
+    {
+      "id": "grp_label_subgrupos",
+      "path": ["Subgrupos"],
+      "type": "labeling",
+      "prompt": "¿Es cada subconjunto un subgrupo de $(\\mathbb{Z}, +)$?",
+      "conceptId": "criterio_subgrupo",
+      "difficulty": 3,
+      "labels": [
+        { "id": "si", "content": "Subgrupo" },
+        { "id": "no", "content": "No es subgrupo" }
+      ],
+      "items": [
+        { "id": "pares", "content": "$2\\mathbb{Z}$ (los pares)", "labelId": "si" },
+        { "id": "impares", "content": "los enteros impares", "labelId": "no" },
+        { "id": "cero", "content": "$\\{0\\}$", "labelId": "si" },
+        { "id": "naturales", "content": "$\\mathbb{N}$", "labelId": "no" }
+      ],
+      "explanation": "Los impares no contienen al $0$ (neutro) y $\\mathbb{N}$ no tiene inversos; ninguno es subgrupo. Los pares y el trivial $\\{0\\}$ sí lo son."
+    },
+    {
+      "id": "grp_mc_lagrange",
+      "path": ["Teoremas"],
+      "type": "multiple_choice",
+      "prompt": "¿Qué afirma el teorema de Lagrange para un grupo finito $G$?",
+      "conceptId": "teorema_lagrange",
+      "difficulty": 2,
+      "options": [
+        { "id": "a", "content": "El orden de todo subgrupo de $G$ divide al orden de $G$." },
+        { "id": "b", "content": "El orden de $G$ divide al orden de todo subgrupo." },
+        { "id": "c", "content": "Todo subgrupo tiene el mismo orden que $G$." },
+        { "id": "d", "content": "$G$ es siempre cíclico." }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "Lagrange: $|H|$ divide a $|G|$ para todo subgrupo $H \\le G$. El recíproco no es cierto en general."
+    },
+    {
+      "id": "grp_proof_lagrange",
+      "path": ["Demostraciones"],
+      "type": "sequence_order",
+      "prompt": "Ordena las ideas de la demostración del teorema de Lagrange:",
+      "conceptId": "teorema_lagrange",
+      "difficulty": 4,
+      "steps": [
+        { "id": "s1", "content": "Las clases laterales de $H$ en $G$ particionan $G$." },
+        { "id": "s2", "content": "Cada clase lateral tiene el mismo cardinal que $H$." },
+        { "id": "s3", "content": "Entonces $|G| = [G : H] \\cdot |H|$." },
+        { "id": "s4", "content": "Por lo tanto $|H|$ divide a $|G|$." }
+      ],
+      "interchangeableGroups": [["s1", "s2"]],
+      "explanation": "Las dos primeras observaciones son independientes (su orden es indistinto); juntas dan que el orden del subgrupo divide al del grupo."
+    },
+    {
+      "id": "grp_deriv_inverso_unico",
+      "path": ["Demostraciones"],
+      "type": "derivation",
+      "prompt": "Justifica cada paso de la demostración de que el inverso de un elemento $a$ es único. Supón que $b$ y $c$ son ambos inversos de $a$.",
+      "conceptId": "unicidad_inverso",
+      "difficulty": 4,
+      "goal": "$b = c$",
+      "justifications": [
+        { "id": "neutro", "content": "$e$ es el elemento neutro" },
+        { "id": "inv_c", "content": "$c$ es inverso de $a$: $a * c = e$" },
+        { "id": "asoc", "content": "Asociatividad" },
+        { "id": "inv_b", "content": "$b$ es inverso de $a$: $b * a = e$" }
+      ],
+      "rows": [
+        { "id": "r1", "statement": "$b = b * e$", "justificationId": "neutro" },
+        { "id": "r2", "statement": "$b * e = b * (a * c)$", "justificationId": "inv_c" },
+        { "id": "r3", "statement": "$b * (a * c) = (b * a) * c$", "justificationId": "asoc" },
+        { "id": "r4", "statement": "$(b * a) * c = e * c$", "justificationId": "inv_b" },
+        { "id": "r5", "statement": "$e * c = c$", "justificationId": "neutro" }
+      ],
+      "explanation": "Encadenando las igualdades: $b = b*e = b*(a*c) = (b*a)*c = e*c = c$. Por tanto $b = c$: el inverso es único."
+    },
+    {
+      "id": "grp_homo_def",
+      "path": ["Homomorfismos"],
+      "type": "puzzle_drag",
+      "prompt": "Completa la definición de homomorfismo de grupos $f : G \\to G'$:",
+      "conceptId": "homomorfismo",
+      "difficulty": 3,
+      "template": "$f(a * b) =$ [[x]] para todos $a, b \\in G$.",
+      "tokens": ["$f(a) *' f(b)$", "$f(a) + f(b)$", "$f(a * b)$", "$f(a) * f(b)$"],
+      "solution": { "x": "$f(a) *' f(b)$" },
+      "explanation": "Un homomorfismo respeta la operación: la imagen del producto en $G$ es el producto (con la operación $*'$ de $G'$) de las imágenes."
+    },
+    {
+      "id": "grp_text_abeliano",
+      "path": ["Definiciones"],
+      "type": "text_input",
+      "prompt": "¿Cómo se llama un grupo cuya operación es conmutativa? (una palabra)",
+      "conceptId": "definicion_grupo",
+      "difficulty": 1,
+      "answers": ["abeliano", "grupo abeliano", "conmutativo"],
+      "explanation": "Un grupo conmutativo se llama abeliano, en honor a Niels Henrik Abel."
+    },
+    {
+      "id": "grp_num_orden_z6",
+      "path": ["Problemas"],
+      "type": "numeric",
+      "prompt": "¿Cuál es el orden (número de elementos) del grupo $(\\mathbb{Z}_6, +)$?",
+      "conceptId": "grupos_ciclicos",
+      "difficulty": 1,
+      "answer": 6,
+      "explanation": "$\\mathbb{Z}_6 = \\{0, 1, 2, 3, 4, 5\\}$ tiene 6 elementos."
+    },
+    {
+      "id": "grp_multi_z4",
+      "path": ["Problemas"],
+      "type": "multi_part",
+      "prompt": "Analiza el grupo $(\\mathbb{Z}_4, +)$ de los enteros módulo 4:",
+      "conceptId": "grupos_ciclicos",
+      "difficulty": 3,
+      "parts": [
+        {
+          "id": "p_neutro",
+          "type": "multiple_choice",
+          "prompt": "¿Cuál es el elemento neutro?",
+          "options": [
+            { "id": "a", "content": "$0$" },
+            { "id": "b", "content": "$1$" },
+            { "id": "c", "content": "$2$" },
+            { "id": "d", "content": "$3$" }
+          ],
+          "correctOptionIds": ["a"]
+        },
+        {
+          "id": "p_inverso",
+          "type": "puzzle_drag",
+          "prompt": "Completa el inverso de $3$:",
+          "template": "el inverso de $3$ es [[x]] $\\pmod 4$",
+          "tokens": ["$0$", "$1$", "$2$", "$3$"],
+          "solution": { "x": "$1$" }
+        },
+        {
+          "id": "p_ciclico",
+          "type": "multiple_choice",
+          "prompt": "¿Es un grupo cíclico?",
+          "options": [
+            { "id": "a", "content": "Sí, está generado por $1$" },
+            { "id": "b", "content": "No, ningún elemento lo genera" }
+          ],
+          "correctOptionIds": ["a"]
+        }
+      ],
+      "explanation": "El neutro es $0$; el inverso de $3$ es $1$ porque $3 + 1 = 4 \\equiv 0$; y $1$ genera todo el grupo ($1, 2, 3, 0$), así que es cíclico."
+    }
+  ]
+}

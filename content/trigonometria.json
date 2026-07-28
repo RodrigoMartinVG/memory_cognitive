@@ -1,0 +1,3347 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "trigonometria",
+  "title": "Trigonometría",
+  "path": [
+    "Matemáticas",
+    "Trigonometría"
+  ],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Unidad completa: ángulos y radianes, círculo unitario, triángulo rectángulo, valores notables, gráficas, identidades, suma y ángulo doble, ecuaciones y aplicaciones (teorema del seno y del coseno), con teoría y gráficas interactivas."
+  },
+  "theory": [
+    {
+      "id": "t_angulos",
+      "title": "Ángulos y radianes",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Un **ángulo** puede medirse en **grados** (una vuelta completa son $360°$) o en **radianes** (una vuelta son $2\\pi$). El radián es la medida natural: es el ángulo cuyo arco tiene la misma longitud que el radio."
+        },
+        {
+          "kind": "text",
+          "content": "Para convertir se usa la proporción $180° = \\pi$ rad:"
+        },
+        {
+          "kind": "math",
+          "content": "\\text{rad} = \\text{grados} \\cdot \\frac{\\pi}{180}, \\qquad \\text{grados} = \\text{rad} \\cdot \\frac{180}{\\pi}"
+        },
+        {
+          "kind": "text",
+          "content": "Los **cuadrantes** dividen el plano: $[0°,90°)$ es el I, $[90°,180°)$ el II, $[180°,270°)$ el III y $[270°,360°)$ el IV."
+        }
+      ]
+    },
+    {
+      "id": "t_circulo",
+      "title": "El círculo unitario",
+      "path": [
+        "Círculo unitario"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "En el **círculo unitario** (radio $1$ centrado en el origen), un ángulo $\\theta$ medido desde el eje $x$ positivo determina un punto $P$. Sus coordenadas son, por definición:"
+        },
+        {
+          "kind": "math",
+          "content": "P = (\\cos\\theta,\\ \\sin\\theta)"
+        },
+        {
+          "kind": "text",
+          "content": "Así, $\\cos\\theta$ es la **coordenada horizontal** y $\\sin\\theta$ la **vertical**. La $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$ es la pendiente del radio."
+        },
+        {
+          "kind": "text",
+          "content": "Los **signos** siguen la regla por cuadrantes: en el I todo es positivo; en el II solo el seno; en el III solo la tangente; en el IV solo el coseno."
+        },
+        {
+          "kind": "figure",
+          "figure": {
+            "kind": "plot",
+            "xRange": [
+              -1.5,
+              1.5
+            ],
+            "yRange": [
+              -1.5,
+              1.5
+            ],
+            "series": [
+              {
+                "points": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.996,
+                    0.087
+                  ],
+                  [
+                    0.985,
+                    0.174
+                  ],
+                  [
+                    0.966,
+                    0.259
+                  ],
+                  [
+                    0.94,
+                    0.342
+                  ],
+                  [
+                    0.906,
+                    0.423
+                  ],
+                  [
+                    0.866,
+                    0.5
+                  ],
+                  [
+                    0.819,
+                    0.574
+                  ],
+                  [
+                    0.766,
+                    0.643
+                  ],
+                  [
+                    0.707,
+                    0.707
+                  ],
+                  [
+                    0.643,
+                    0.766
+                  ],
+                  [
+                    0.574,
+                    0.819
+                  ],
+                  [
+                    0.5,
+                    0.866
+                  ],
+                  [
+                    0.423,
+                    0.906
+                  ],
+                  [
+                    0.342,
+                    0.94
+                  ],
+                  [
+                    0.259,
+                    0.966
+                  ],
+                  [
+                    0.174,
+                    0.985
+                  ],
+                  [
+                    0.087,
+                    0.996
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -0.087,
+                    0.996
+                  ],
+                  [
+                    -0.174,
+                    0.985
+                  ],
+                  [
+                    -0.259,
+                    0.966
+                  ],
+                  [
+                    -0.342,
+                    0.94
+                  ],
+                  [
+                    -0.423,
+                    0.906
+                  ],
+                  [
+                    -0.5,
+                    0.866
+                  ],
+                  [
+                    -0.574,
+                    0.819
+                  ],
+                  [
+                    -0.643,
+                    0.766
+                  ],
+                  [
+                    -0.707,
+                    0.707
+                  ],
+                  [
+                    -0.766,
+                    0.643
+                  ],
+                  [
+                    -0.819,
+                    0.574
+                  ],
+                  [
+                    -0.866,
+                    0.5
+                  ],
+                  [
+                    -0.906,
+                    0.423
+                  ],
+                  [
+                    -0.94,
+                    0.342
+                  ],
+                  [
+                    -0.966,
+                    0.259
+                  ],
+                  [
+                    -0.985,
+                    0.174
+                  ],
+                  [
+                    -0.996,
+                    0.087
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    -0.996,
+                    -0.087
+                  ],
+                  [
+                    -0.985,
+                    -0.174
+                  ],
+                  [
+                    -0.966,
+                    -0.259
+                  ],
+                  [
+                    -0.94,
+                    -0.342
+                  ],
+                  [
+                    -0.906,
+                    -0.423
+                  ],
+                  [
+                    -0.866,
+                    -0.5
+                  ],
+                  [
+                    -0.819,
+                    -0.574
+                  ],
+                  [
+                    -0.766,
+                    -0.643
+                  ],
+                  [
+                    -0.707,
+                    -0.707
+                  ],
+                  [
+                    -0.643,
+                    -0.766
+                  ],
+                  [
+                    -0.574,
+                    -0.819
+                  ],
+                  [
+                    -0.5,
+                    -0.866
+                  ],
+                  [
+                    -0.423,
+                    -0.906
+                  ],
+                  [
+                    -0.342,
+                    -0.94
+                  ],
+                  [
+                    -0.259,
+                    -0.966
+                  ],
+                  [
+                    -0.174,
+                    -0.985
+                  ],
+                  [
+                    -0.087,
+                    -0.996
+                  ],
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    0.087,
+                    -0.996
+                  ],
+                  [
+                    0.174,
+                    -0.985
+                  ],
+                  [
+                    0.259,
+                    -0.966
+                  ],
+                  [
+                    0.342,
+                    -0.94
+                  ],
+                  [
+                    0.423,
+                    -0.906
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    0.574,
+                    -0.819
+                  ],
+                  [
+                    0.643,
+                    -0.766
+                  ],
+                  [
+                    0.707,
+                    -0.707
+                  ],
+                  [
+                    0.766,
+                    -0.643
+                  ],
+                  [
+                    0.819,
+                    -0.574
+                  ],
+                  [
+                    0.866,
+                    -0.5
+                  ],
+                  [
+                    0.906,
+                    -0.423
+                  ],
+                  [
+                    0.94,
+                    -0.342
+                  ],
+                  [
+                    0.966,
+                    -0.259
+                  ],
+                  [
+                    0.985,
+                    -0.174
+                  ],
+                  [
+                    0.996,
+                    -0.087
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "closed": true,
+                "color": "blue"
+              }
+            ],
+            "lines": [
+              {
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  0.5,
+                  0.866
+                ],
+                "color": "orange"
+              }
+            ],
+            "markers": [
+              {
+                "x": 0.5,
+                "y": 0.866,
+                "color": "orange",
+                "label": "P"
+              }
+            ],
+            "labels": [
+              {
+                "x": 0.35,
+                "y": 0.14,
+                "text": "θ"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_triangulo",
+      "title": "Razones en el triángulo rectángulo",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "En un triángulo rectángulo, respecto de un ángulo agudo $\\theta$ se definen (regla **SOH-CAH-TOA**):"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin\\theta = \\frac{\\text{opuesto}}{\\text{hipotenusa}}, \\quad \\cos\\theta = \\frac{\\text{adyacente}}{\\text{hipotenusa}}, \\quad \\tan\\theta = \\frac{\\text{opuesto}}{\\text{adyacente}}"
+        },
+        {
+          "kind": "text",
+          "content": "La **hipotenusa** es el lado opuesto al ángulo recto; el **cateto opuesto** es el que no toca a $\\theta$, y el **adyacente** el que sí."
+        },
+        {
+          "kind": "figure",
+          "figure": {
+            "kind": "plot",
+            "xRange": [
+              -0.6,
+              5
+            ],
+            "yRange": [
+              -0.6,
+              4
+            ],
+            "grid": false,
+            "series": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "color": "blue"
+              }
+            ],
+            "lines": [
+              {
+                "from": [
+                  3.7,
+                  0
+                ],
+                "to": [
+                  3.7,
+                  0.3
+                ]
+              },
+              {
+                "from": [
+                  3.7,
+                  0.3
+                ],
+                "to": [
+                  4,
+                  0.3
+                ]
+              }
+            ],
+            "labels": [
+              {
+                "x": 0.55,
+                "y": 0.16,
+                "text": "θ"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_notables",
+      "title": "Valores notables",
+      "path": [
+        "Valores notables"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Conviene memorizar los valores en $0,\\ \\tfrac{\\pi}{6},\\ \\tfrac{\\pi}{4},\\ \\tfrac{\\pi}{3},\\ \\tfrac{\\pi}{2}$ (es decir $0°,30°,45°,60°,90°$):"
+        },
+        {
+          "kind": "math",
+          "content": "\\begin{array}{c|ccccc} \\theta & 0 & \\tfrac{\\pi}{6} & \\tfrac{\\pi}{4} & \\tfrac{\\pi}{3} & \\tfrac{\\pi}{2} \\\\ \\hline \\sin & 0 & \\tfrac12 & \\tfrac{\\sqrt2}{2} & \\tfrac{\\sqrt3}{2} & 1 \\\\ \\cos & 1 & \\tfrac{\\sqrt3}{2} & \\tfrac{\\sqrt2}{2} & \\tfrac12 & 0 \\end{array}"
+        },
+        {
+          "kind": "text",
+          "content": "Truco: el seno va $\\tfrac{\\sqrt0}{2}, \\tfrac{\\sqrt1}{2}, \\tfrac{\\sqrt2}{2}, \\tfrac{\\sqrt3}{2}, \\tfrac{\\sqrt4}{2}$; el coseno es la misma lista al revés."
+        }
+      ]
+    },
+    {
+      "id": "t_graficas",
+      "title": "Gráficas de seno, coseno y tangente",
+      "path": [
+        "Gráficas"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "**$\\sin x$** y **$\\cos x$** son ondas de **amplitud** $1$ y **periodo** $2\\pi$, acotadas en $[-1,1]$. El coseno es el seno adelantado un cuarto de periodo: $\\cos x = \\sin\\!\\left(x + \\tfrac{\\pi}{2}\\right)$."
+        },
+        {
+          "kind": "figure",
+          "figure": {
+            "kind": "plot",
+            "xRange": [
+              0,
+              6.5
+            ],
+            "yRange": [
+              -1.6,
+              1.6
+            ],
+            "series": [
+              {
+                "fn": "sin(x)",
+                "domain": [
+                  0,
+                  6.5
+                ],
+                "samples": 90,
+                "color": "blue"
+              },
+              {
+                "fn": "cos(x)",
+                "domain": [
+                  0,
+                  6.5
+                ],
+                "samples": 90,
+                "color": "grape",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
+          "kind": "text",
+          "content": "En $y = A\\sin(Bx + C)$: $|A|$ es la **amplitud**, el **periodo** es $\\dfrac{2\\pi}{B}$ y $C$ produce un **desfase**. La **tangente** tiene periodo $\\pi$ y **asíntotas** verticales donde $\\cos x = 0$."
+        },
+        {
+          "kind": "figure",
+          "figure": {
+            "kind": "plot",
+            "xRange": [
+              -1.7,
+              4.9
+            ],
+            "yRange": [
+              -4,
+              4
+            ],
+            "series": [
+              {
+                "fn": "tan(x)",
+                "domain": [
+                  -1.7,
+                  4.9
+                ],
+                "samples": 200,
+                "color": "teal"
+              }
+            ],
+            "lines": [
+              {
+                "from": [
+                  1.5707963267948966,
+                  -4
+                ],
+                "to": [
+                  1.5707963267948966,
+                  4
+                ],
+                "dashed": true,
+                "color": "gray"
+              },
+              {
+                "from": [
+                  -1.5707963267948966,
+                  -4
+                ],
+                "to": [
+                  -1.5707963267948966,
+                  4
+                ],
+                "dashed": true,
+                "color": "gray"
+              },
+              {
+                "from": [
+                  4.71238898038469,
+                  -4
+                ],
+                "to": [
+                  4.71238898038469,
+                  4
+                ],
+                "dashed": true,
+                "color": "gray"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "t_identidades",
+      "title": "Identidades fundamentales",
+      "path": [
+        "Identidades"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "La **identidad pitagórica** sale directa del círculo unitario:"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin^2\\theta + \\cos^2\\theta = 1"
+        },
+        {
+          "kind": "text",
+          "content": "De ella y de las definiciones salen: la **de cociente** $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$; las **recíprocas** $\\sec\\theta = \\dfrac{1}{\\cos\\theta}$, $\\csc\\theta = \\dfrac{1}{\\sin\\theta}$, $\\cot\\theta = \\dfrac{1}{\\tan\\theta}$; y la **paridad**: $\\sin$ es impar ($\\sin(-x)=-\\sin x$), $\\cos$ es par ($\\cos(-x)=\\cos x$)."
+        }
+      ]
+    },
+    {
+      "id": "t_suma",
+      "title": "Suma de ángulos y ángulo doble",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Fórmulas de **suma y resta** de ángulos:"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin(a\\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b"
+        },
+        {
+          "kind": "math",
+          "content": "\\cos(a\\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b"
+        },
+        {
+          "kind": "text",
+          "content": "Haciendo $a=b=x$ se obtiene el **ángulo doble**:"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin(2x) = 2\\sin x\\cos x, \\qquad \\cos(2x) = \\cos^2 x - \\sin^2 x"
+        }
+      ]
+    },
+    {
+      "id": "t_ecuaciones",
+      "title": "Ecuaciones trigonométricas",
+      "path": [
+        "Ecuaciones"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "Para resolver una ecuación trigonométrica se busca **aislar una única razón** (usando identidades para homogeneizar), se resuelve como ecuación elemental y luego se hallan **todos** los ángulos del intervalo que la cumplen."
+        },
+        {
+          "kind": "text",
+          "content": "Recuerda que cada valor de seno o coseno se alcanza (en general) en **dos** ángulos de $[0,2\\pi)$, y que las soluciones se repiten con periodo $2\\pi$ (o $\\pi$ para la tangente)."
+        }
+      ]
+    },
+    {
+      "id": "t_aplicaciones",
+      "title": "Teorema del seno y del coseno",
+      "path": [
+        "Aplicaciones"
+      ],
+      "body": [
+        {
+          "kind": "text",
+          "content": "En un triángulo **cualquiera** (no solo rectángulo), con lados $a,b,c$ opuestos a los ángulos $A,B,C$:"
+        },
+        {
+          "kind": "math",
+          "content": "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} \\qquad \\text{(teorema del seno)}"
+        },
+        {
+          "kind": "math",
+          "content": "c^2 = a^2 + b^2 - 2ab\\cos C \\qquad \\text{(teorema del coseno)}"
+        },
+        {
+          "kind": "text",
+          "content": "El del **coseno** generaliza Pitágoras: si $C = 90°$, $\\cos C = 0$ y queda $c^2 = a^2 + b^2$."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "trig_ang_radian",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Qué es un **radián**?",
+      "options": [
+        {
+          "id": "a",
+          "content": "El ángulo cuyo arco mide lo mismo que el radio"
+        },
+        {
+          "id": "b",
+          "content": "La centésima parte de una vuelta"
+        },
+        {
+          "id": "c",
+          "content": "Un ángulo de 1°"
+        },
+        {
+          "id": "d",
+          "content": "La mitad de un ángulo recto"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_angulos"
+      ],
+      "explanation": "Un radián es el ángulo central cuyo arco tiene longitud igual al radio; por eso una vuelta ($2\\pi r$ de arco) son $2\\pi$ rad."
+    },
+    {
+      "id": "trig_ang_factor",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_angulos"
+      ],
+      "requires": [
+        "trig_ang_radian"
+      ],
+      "prompt": "Completa el factor para pasar de grados a radianes:",
+      "template": "$\\text{rad} = \\text{grados} \\times$ [[f]]",
+      "tokens": [
+        "$\\dfrac{\\pi}{180}$",
+        "$\\dfrac{180}{\\pi}$",
+        "$\\dfrac{\\pi}{360}$",
+        "$\\dfrac{1}{180}$"
+      ],
+      "solution": {
+        "f": "$\\dfrac{\\pi}{180}$"
+      },
+      "explanation": "Como $180° = \\pi$ rad, cada grado son $\\pi/180$ rad."
+    },
+    {
+      "id": "trig_ang_180",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "type": "numeric",
+      "prompt": "¿A cuántos radianes equivalen $180°$? (2 decimales)",
+      "answer": 3.14,
+      "difficulty": 1,
+      "tolerance": 0.02,
+      "theoryRefs": [
+        "t_angulos"
+      ],
+      "requires": [
+        "trig_ang_factor"
+      ],
+      "hint": "$180° = \\pi$ rad.",
+      "explanation": "$180° = \\pi \\approx 3.14$ rad."
+    },
+    {
+      "id": "trig_ang_90",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "type": "numeric",
+      "prompt": "¿A cuántos radianes equivalen $90°$? (2 decimales)",
+      "answer": 1.57,
+      "difficulty": 2,
+      "tolerance": 0.02,
+      "theoryRefs": [
+        "t_angulos"
+      ],
+      "requires": [
+        "trig_ang_180"
+      ],
+      "hint": "Es la mitad de $\\pi$.",
+      "explanation": "$90° = \\dfrac{\\pi}{2} \\approx 1.57$ rad."
+    },
+    {
+      "id": "trig_ang_cuadrante",
+      "path": [
+        "Ángulos y radianes"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿En qué cuadrante está el ángulo de $210°$?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Tercero"
+        },
+        {
+          "id": "b",
+          "content": "Primero"
+        },
+        {
+          "id": "c",
+          "content": "Segundo"
+        },
+        {
+          "id": "d",
+          "content": "Cuarto"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_angulos"
+      ],
+      "requires": [
+        "trig_ang_radian"
+      ],
+      "explanation": "$210°$ está entre $180°$ y $270°$: tercer cuadrante."
+    },
+    {
+      "id": "trig_circ_coords",
+      "path": [
+        "Círculo unitario"
+      ],
+      "type": "multiple_choice",
+      "prompt": "En el círculo unitario, ¿cuáles son las coordenadas del punto asociado al ángulo $\\theta$?",
+      "options": [
+        {
+          "id": "a",
+          "content": "$(\\cos\\theta,\\ \\sin\\theta)$"
+        },
+        {
+          "id": "b",
+          "content": "$(\\sin\\theta,\\ \\cos\\theta)$"
+        },
+        {
+          "id": "c",
+          "content": "$(\\tan\\theta,\\ 1)$"
+        },
+        {
+          "id": "d",
+          "content": "$(\\theta,\\ \\sin\\theta)$"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 1,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          -1.5,
+          1.5
+        ],
+        "yRange": [
+          -1.5,
+          1.5
+        ],
+        "series": [
+          {
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                0.996,
+                0.087
+              ],
+              [
+                0.985,
+                0.174
+              ],
+              [
+                0.966,
+                0.259
+              ],
+              [
+                0.94,
+                0.342
+              ],
+              [
+                0.906,
+                0.423
+              ],
+              [
+                0.866,
+                0.5
+              ],
+              [
+                0.819,
+                0.574
+              ],
+              [
+                0.766,
+                0.643
+              ],
+              [
+                0.707,
+                0.707
+              ],
+              [
+                0.643,
+                0.766
+              ],
+              [
+                0.574,
+                0.819
+              ],
+              [
+                0.5,
+                0.866
+              ],
+              [
+                0.423,
+                0.906
+              ],
+              [
+                0.342,
+                0.94
+              ],
+              [
+                0.259,
+                0.966
+              ],
+              [
+                0.174,
+                0.985
+              ],
+              [
+                0.087,
+                0.996
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -0.087,
+                0.996
+              ],
+              [
+                -0.174,
+                0.985
+              ],
+              [
+                -0.259,
+                0.966
+              ],
+              [
+                -0.342,
+                0.94
+              ],
+              [
+                -0.423,
+                0.906
+              ],
+              [
+                -0.5,
+                0.866
+              ],
+              [
+                -0.574,
+                0.819
+              ],
+              [
+                -0.643,
+                0.766
+              ],
+              [
+                -0.707,
+                0.707
+              ],
+              [
+                -0.766,
+                0.643
+              ],
+              [
+                -0.819,
+                0.574
+              ],
+              [
+                -0.866,
+                0.5
+              ],
+              [
+                -0.906,
+                0.423
+              ],
+              [
+                -0.94,
+                0.342
+              ],
+              [
+                -0.966,
+                0.259
+              ],
+              [
+                -0.985,
+                0.174
+              ],
+              [
+                -0.996,
+                0.087
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.996,
+                -0.087
+              ],
+              [
+                -0.985,
+                -0.174
+              ],
+              [
+                -0.966,
+                -0.259
+              ],
+              [
+                -0.94,
+                -0.342
+              ],
+              [
+                -0.906,
+                -0.423
+              ],
+              [
+                -0.866,
+                -0.5
+              ],
+              [
+                -0.819,
+                -0.574
+              ],
+              [
+                -0.766,
+                -0.643
+              ],
+              [
+                -0.707,
+                -0.707
+              ],
+              [
+                -0.643,
+                -0.766
+              ],
+              [
+                -0.574,
+                -0.819
+              ],
+              [
+                -0.5,
+                -0.866
+              ],
+              [
+                -0.423,
+                -0.906
+              ],
+              [
+                -0.342,
+                -0.94
+              ],
+              [
+                -0.259,
+                -0.966
+              ],
+              [
+                -0.174,
+                -0.985
+              ],
+              [
+                -0.087,
+                -0.996
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0.087,
+                -0.996
+              ],
+              [
+                0.174,
+                -0.985
+              ],
+              [
+                0.259,
+                -0.966
+              ],
+              [
+                0.342,
+                -0.94
+              ],
+              [
+                0.423,
+                -0.906
+              ],
+              [
+                0.5,
+                -0.866
+              ],
+              [
+                0.574,
+                -0.819
+              ],
+              [
+                0.643,
+                -0.766
+              ],
+              [
+                0.707,
+                -0.707
+              ],
+              [
+                0.766,
+                -0.643
+              ],
+              [
+                0.819,
+                -0.574
+              ],
+              [
+                0.866,
+                -0.5
+              ],
+              [
+                0.906,
+                -0.423
+              ],
+              [
+                0.94,
+                -0.342
+              ],
+              [
+                0.966,
+                -0.259
+              ],
+              [
+                0.985,
+                -0.174
+              ],
+              [
+                0.996,
+                -0.087
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "closed": true,
+            "color": "blue"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0.5,
+              0.866
+            ],
+            "color": "orange"
+          }
+        ],
+        "markers": [
+          {
+            "x": 0.5,
+            "y": 0.866,
+            "color": "orange",
+            "label": "P"
+          }
+        ],
+        "labels": [
+          {
+            "x": 0.35,
+            "y": 0.14,
+            "text": "θ"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_circulo"
+      ],
+      "explanation": "Por definición, la coordenada $x$ es $\\cos\\theta$ y la $y$ es $\\sin\\theta$."
+    },
+    {
+      "id": "trig_circ_coseno_x",
+      "path": [
+        "Círculo unitario"
+      ],
+      "type": "multiple_choice",
+      "prompt": "En el círculo unitario, $\\cos\\theta$ corresponde a…",
+      "options": [
+        {
+          "id": "a",
+          "content": "La coordenada horizontal del punto"
+        },
+        {
+          "id": "b",
+          "content": "La coordenada vertical del punto"
+        },
+        {
+          "id": "c",
+          "content": "La longitud del arco"
+        },
+        {
+          "id": "d",
+          "content": "La pendiente del radio"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_circulo"
+      ],
+      "requires": [
+        "trig_circ_coords"
+      ],
+      "explanation": "$\\cos\\theta$ es la coordenada $x$; la $y$ es $\\sin\\theta$ y la pendiente es $\\tan\\theta$."
+    },
+    {
+      "id": "trig_circ_graph_30",
+      "path": [
+        "Círculo unitario"
+      ],
+      "type": "graph_point",
+      "prompt": "Coloca el punto del círculo unitario correspondiente a $\\theta = 30°$ (arriba a la derecha):",
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          -1.5,
+          1.5
+        ],
+        "yRange": [
+          -1.5,
+          1.5
+        ],
+        "series": [
+          {
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                0.996,
+                0.087
+              ],
+              [
+                0.985,
+                0.174
+              ],
+              [
+                0.966,
+                0.259
+              ],
+              [
+                0.94,
+                0.342
+              ],
+              [
+                0.906,
+                0.423
+              ],
+              [
+                0.866,
+                0.5
+              ],
+              [
+                0.819,
+                0.574
+              ],
+              [
+                0.766,
+                0.643
+              ],
+              [
+                0.707,
+                0.707
+              ],
+              [
+                0.643,
+                0.766
+              ],
+              [
+                0.574,
+                0.819
+              ],
+              [
+                0.5,
+                0.866
+              ],
+              [
+                0.423,
+                0.906
+              ],
+              [
+                0.342,
+                0.94
+              ],
+              [
+                0.259,
+                0.966
+              ],
+              [
+                0.174,
+                0.985
+              ],
+              [
+                0.087,
+                0.996
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -0.087,
+                0.996
+              ],
+              [
+                -0.174,
+                0.985
+              ],
+              [
+                -0.259,
+                0.966
+              ],
+              [
+                -0.342,
+                0.94
+              ],
+              [
+                -0.423,
+                0.906
+              ],
+              [
+                -0.5,
+                0.866
+              ],
+              [
+                -0.574,
+                0.819
+              ],
+              [
+                -0.643,
+                0.766
+              ],
+              [
+                -0.707,
+                0.707
+              ],
+              [
+                -0.766,
+                0.643
+              ],
+              [
+                -0.819,
+                0.574
+              ],
+              [
+                -0.866,
+                0.5
+              ],
+              [
+                -0.906,
+                0.423
+              ],
+              [
+                -0.94,
+                0.342
+              ],
+              [
+                -0.966,
+                0.259
+              ],
+              [
+                -0.985,
+                0.174
+              ],
+              [
+                -0.996,
+                0.087
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.996,
+                -0.087
+              ],
+              [
+                -0.985,
+                -0.174
+              ],
+              [
+                -0.966,
+                -0.259
+              ],
+              [
+                -0.94,
+                -0.342
+              ],
+              [
+                -0.906,
+                -0.423
+              ],
+              [
+                -0.866,
+                -0.5
+              ],
+              [
+                -0.819,
+                -0.574
+              ],
+              [
+                -0.766,
+                -0.643
+              ],
+              [
+                -0.707,
+                -0.707
+              ],
+              [
+                -0.643,
+                -0.766
+              ],
+              [
+                -0.574,
+                -0.819
+              ],
+              [
+                -0.5,
+                -0.866
+              ],
+              [
+                -0.423,
+                -0.906
+              ],
+              [
+                -0.342,
+                -0.94
+              ],
+              [
+                -0.259,
+                -0.966
+              ],
+              [
+                -0.174,
+                -0.985
+              ],
+              [
+                -0.087,
+                -0.996
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0.087,
+                -0.996
+              ],
+              [
+                0.174,
+                -0.985
+              ],
+              [
+                0.259,
+                -0.966
+              ],
+              [
+                0.342,
+                -0.94
+              ],
+              [
+                0.423,
+                -0.906
+              ],
+              [
+                0.5,
+                -0.866
+              ],
+              [
+                0.574,
+                -0.819
+              ],
+              [
+                0.643,
+                -0.766
+              ],
+              [
+                0.707,
+                -0.707
+              ],
+              [
+                0.766,
+                -0.643
+              ],
+              [
+                0.819,
+                -0.574
+              ],
+              [
+                0.866,
+                -0.5
+              ],
+              [
+                0.906,
+                -0.423
+              ],
+              [
+                0.94,
+                -0.342
+              ],
+              [
+                0.966,
+                -0.259
+              ],
+              [
+                0.985,
+                -0.174
+              ],
+              [
+                0.996,
+                -0.087
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "closed": true,
+            "color": "blue"
+          }
+        ],
+        "markers": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "O"
+          }
+        ]
+      },
+      "points": [
+        {
+          "id": "p",
+          "label": "P",
+          "target": [
+            0.866,
+            0.5
+          ],
+          "start": [
+            -1,
+            -0.5
+          ],
+          "tolerance": 0.18
+        }
+      ],
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_circulo"
+      ],
+      "requires": [
+        "trig_circ_coords"
+      ],
+      "hint": "$(\\cos 30°, \\sin 30°) = (\\tfrac{\\sqrt3}{2}, \\tfrac12) \\approx (0.87, 0.5)$.",
+      "explanation": "El punto a $30°$ es $(\\cos 30°, \\sin 30°) \\approx (0.87,\\ 0.5)$: mucho coseno, poco seno."
+    },
+    {
+      "id": "trig_circ_graph_120",
+      "path": [
+        "Círculo unitario"
+      ],
+      "type": "graph_point",
+      "prompt": "Coloca el punto del círculo unitario para $\\theta = 120°$ (segundo cuadrante):",
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          -1.5,
+          1.5
+        ],
+        "yRange": [
+          -1.5,
+          1.5
+        ],
+        "series": [
+          {
+            "points": [
+              [
+                1,
+                0
+              ],
+              [
+                0.996,
+                0.087
+              ],
+              [
+                0.985,
+                0.174
+              ],
+              [
+                0.966,
+                0.259
+              ],
+              [
+                0.94,
+                0.342
+              ],
+              [
+                0.906,
+                0.423
+              ],
+              [
+                0.866,
+                0.5
+              ],
+              [
+                0.819,
+                0.574
+              ],
+              [
+                0.766,
+                0.643
+              ],
+              [
+                0.707,
+                0.707
+              ],
+              [
+                0.643,
+                0.766
+              ],
+              [
+                0.574,
+                0.819
+              ],
+              [
+                0.5,
+                0.866
+              ],
+              [
+                0.423,
+                0.906
+              ],
+              [
+                0.342,
+                0.94
+              ],
+              [
+                0.259,
+                0.966
+              ],
+              [
+                0.174,
+                0.985
+              ],
+              [
+                0.087,
+                0.996
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                -0.087,
+                0.996
+              ],
+              [
+                -0.174,
+                0.985
+              ],
+              [
+                -0.259,
+                0.966
+              ],
+              [
+                -0.342,
+                0.94
+              ],
+              [
+                -0.423,
+                0.906
+              ],
+              [
+                -0.5,
+                0.866
+              ],
+              [
+                -0.574,
+                0.819
+              ],
+              [
+                -0.643,
+                0.766
+              ],
+              [
+                -0.707,
+                0.707
+              ],
+              [
+                -0.766,
+                0.643
+              ],
+              [
+                -0.819,
+                0.574
+              ],
+              [
+                -0.866,
+                0.5
+              ],
+              [
+                -0.906,
+                0.423
+              ],
+              [
+                -0.94,
+                0.342
+              ],
+              [
+                -0.966,
+                0.259
+              ],
+              [
+                -0.985,
+                0.174
+              ],
+              [
+                -0.996,
+                0.087
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.996,
+                -0.087
+              ],
+              [
+                -0.985,
+                -0.174
+              ],
+              [
+                -0.966,
+                -0.259
+              ],
+              [
+                -0.94,
+                -0.342
+              ],
+              [
+                -0.906,
+                -0.423
+              ],
+              [
+                -0.866,
+                -0.5
+              ],
+              [
+                -0.819,
+                -0.574
+              ],
+              [
+                -0.766,
+                -0.643
+              ],
+              [
+                -0.707,
+                -0.707
+              ],
+              [
+                -0.643,
+                -0.766
+              ],
+              [
+                -0.574,
+                -0.819
+              ],
+              [
+                -0.5,
+                -0.866
+              ],
+              [
+                -0.423,
+                -0.906
+              ],
+              [
+                -0.342,
+                -0.94
+              ],
+              [
+                -0.259,
+                -0.966
+              ],
+              [
+                -0.174,
+                -0.985
+              ],
+              [
+                -0.087,
+                -0.996
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0.087,
+                -0.996
+              ],
+              [
+                0.174,
+                -0.985
+              ],
+              [
+                0.259,
+                -0.966
+              ],
+              [
+                0.342,
+                -0.94
+              ],
+              [
+                0.423,
+                -0.906
+              ],
+              [
+                0.5,
+                -0.866
+              ],
+              [
+                0.574,
+                -0.819
+              ],
+              [
+                0.643,
+                -0.766
+              ],
+              [
+                0.707,
+                -0.707
+              ],
+              [
+                0.766,
+                -0.643
+              ],
+              [
+                0.819,
+                -0.574
+              ],
+              [
+                0.866,
+                -0.5
+              ],
+              [
+                0.906,
+                -0.423
+              ],
+              [
+                0.94,
+                -0.342
+              ],
+              [
+                0.966,
+                -0.259
+              ],
+              [
+                0.985,
+                -0.174
+              ],
+              [
+                0.996,
+                -0.087
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "closed": true,
+            "color": "blue"
+          }
+        ],
+        "markers": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "O"
+          }
+        ]
+      },
+      "points": [
+        {
+          "id": "p",
+          "label": "P",
+          "target": [
+            -0.5,
+            0.866
+          ],
+          "start": [
+            1,
+            -0.5
+          ],
+          "tolerance": 0.18
+        }
+      ],
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_circulo"
+      ],
+      "requires": [
+        "trig_circ_graph_30"
+      ],
+      "hint": "$(\\cos 120°, \\sin 120°) = (-\\tfrac12, \\tfrac{\\sqrt3}{2}) \\approx (-0.5, 0.87)$.",
+      "explanation": "A $120°$ el punto es $(-0.5,\\ 0.87)$: coseno negativo (izquierda) y seno positivo (arriba)."
+    },
+    {
+      "id": "trig_circ_signos",
+      "path": [
+        "Círculo unitario"
+      ],
+      "type": "labeling",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_circulo"
+      ],
+      "requires": [
+        "trig_circ_coseno_x"
+      ],
+      "prompt": "Clasifica el signo de cada razón en el cuadrante indicado:",
+      "labels": [
+        {
+          "id": "pos",
+          "content": "Positivo"
+        },
+        {
+          "id": "neg",
+          "content": "Negativo"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "content": "$\\sin\\theta$ en el 2.º cuadrante",
+          "labelId": "pos"
+        },
+        {
+          "id": "i2",
+          "content": "$\\cos\\theta$ en el 2.º cuadrante",
+          "labelId": "neg"
+        },
+        {
+          "id": "i3",
+          "content": "$\\sin\\theta$ en el 3.er cuadrante",
+          "labelId": "neg"
+        },
+        {
+          "id": "i4",
+          "content": "$\\cos\\theta$ en el 4.º cuadrante",
+          "labelId": "pos"
+        },
+        {
+          "id": "i5",
+          "content": "$\\tan\\theta$ en el 3.er cuadrante",
+          "labelId": "pos"
+        }
+      ],
+      "explanation": "Regla ASTC: en el III seno y coseno son negativos, así que su cociente (la tangente) es positivo."
+    },
+    {
+      "id": "trig_tri_soh",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "prompt": "Completa la definición del seno (SOH):",
+      "template": "$\\sin\\theta =$ [[a]] / [[b]]",
+      "tokens": [
+        "opuesto",
+        "adyacente",
+        "hipotenusa"
+      ],
+      "solution": {
+        "a": "opuesto",
+        "b": "hipotenusa"
+      },
+      "explanation": "SOH: Seno = Opuesto / Hipotenusa."
+    },
+    {
+      "id": "trig_tri_toa",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "requires": [
+        "trig_tri_soh"
+      ],
+      "prompt": "Completa la definición de la tangente (TOA):",
+      "template": "$\\tan\\theta =$ [[a]] / [[b]]",
+      "tokens": [
+        "opuesto",
+        "adyacente",
+        "hipotenusa"
+      ],
+      "solution": {
+        "a": "opuesto",
+        "b": "adyacente"
+      },
+      "explanation": "TOA: Tangente = Opuesto / Adyacente."
+    },
+    {
+      "id": "trig_tri_hotspot",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "type": "hotspot",
+      "difficulty": 3,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          -0.6,
+          5
+        ],
+        "yRange": [
+          -0.6,
+          4
+        ],
+        "grid": false,
+        "series": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "color": "blue"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              3.7,
+              0
+            ],
+            "to": [
+              3.7,
+              0.3
+            ]
+          },
+          {
+            "from": [
+              3.7,
+              0.3
+            ],
+            "to": [
+              4,
+              0.3
+            ]
+          }
+        ],
+        "labels": [
+          {
+            "x": 0.55,
+            "y": 0.16,
+            "text": "θ"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "requires": [
+        "trig_tri_soh"
+      ],
+      "prompt": "Respecto del ángulo $\\theta$ (en el origen), etiqueta cada lado:",
+      "labels": [
+        {
+          "id": "hip",
+          "content": "Hipotenusa"
+        },
+        {
+          "id": "op",
+          "content": "Cateto opuesto"
+        },
+        {
+          "id": "ady",
+          "content": "Cateto adyacente"
+        }
+      ],
+      "targets": [
+        {
+          "id": "t_hip",
+          "x": 0.4715,
+          "y": 0.5366,
+          "labelId": "hip"
+        },
+        {
+          "id": "t_op",
+          "x": 0.7565,
+          "y": 0.5366,
+          "labelId": "op"
+        },
+        {
+          "id": "t_ady",
+          "x": 0.4715,
+          "y": 0.8115,
+          "labelId": "ady"
+        }
+      ],
+      "explanation": "La hipotenusa es el lado opuesto al ángulo recto; el cateto opuesto a $\\theta$ es el vertical y el adyacente el horizontal."
+    },
+    {
+      "id": "trig_tri_sin",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "type": "numeric",
+      "prompt": "En un triángulo rectángulo de catetos $3$ y $4$ e hipotenusa $5$, ¿cuánto vale el seno del ángulo opuesto al cateto de longitud $3$? (2 decimales)",
+      "answer": 0.6,
+      "difficulty": 2,
+      "tolerance": 0.01,
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "requires": [
+        "trig_tri_soh"
+      ],
+      "hint": "$\\sin = \\dfrac{\\text{opuesto}}{\\text{hipotenusa}} = \\dfrac{3}{5}$.",
+      "explanation": "$\\sin\\theta = 3/5 = 0.6$."
+    },
+    {
+      "id": "trig_tri_cos",
+      "path": [
+        "Triángulo rectángulo"
+      ],
+      "type": "numeric",
+      "prompt": "En ese mismo triángulo ($3$-$4$-$5$), ¿cuánto vale el coseno de ese ángulo? (2 decimales)",
+      "answer": 0.8,
+      "difficulty": 2,
+      "tolerance": 0.01,
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "requires": [
+        "trig_tri_sin"
+      ],
+      "hint": "$\\cos = \\dfrac{\\text{adyacente}}{\\text{hipotenusa}} = \\dfrac{4}{5}$.",
+      "explanation": "$\\cos\\theta = 4/5 = 0.8$ (y se cumple $0.6^2 + 0.8^2 = 1$)."
+    },
+    {
+      "id": "trig_notab_sin",
+      "path": [
+        "Valores notables"
+      ],
+      "type": "matching",
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_notables"
+      ],
+      "prompt": "Empareja cada ángulo con el valor de su **seno**:",
+      "pairs": [
+        {
+          "id": "p0",
+          "left": "$\\sin 0$",
+          "right": "$0$"
+        },
+        {
+          "id": "p30",
+          "left": "$\\sin 30°$",
+          "right": "$1/2$"
+        },
+        {
+          "id": "p45",
+          "left": "$\\sin 45°$",
+          "right": "$\\sqrt{2}/2$"
+        },
+        {
+          "id": "p90",
+          "left": "$\\sin 90°$",
+          "right": "$1$"
+        }
+      ],
+      "explanation": "Valores notables del seno en el primer cuadrante."
+    },
+    {
+      "id": "trig_notab_cos",
+      "path": [
+        "Valores notables"
+      ],
+      "type": "matching",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_notables"
+      ],
+      "requires": [
+        "trig_notab_sin"
+      ],
+      "prompt": "Empareja cada ángulo con el valor de su **coseno**:",
+      "pairs": [
+        {
+          "id": "p0",
+          "left": "$\\cos 0$",
+          "right": "$1$"
+        },
+        {
+          "id": "p60",
+          "left": "$\\cos 60°$",
+          "right": "$1/2$"
+        },
+        {
+          "id": "p45",
+          "left": "$\\cos 45°$",
+          "right": "$\\sqrt{2}/2$"
+        },
+        {
+          "id": "p90",
+          "left": "$\\cos 90°$",
+          "right": "$0$"
+        }
+      ],
+      "explanation": "El coseno recorre la tabla del seno al revés: vale $1$ en $0°$ y $0$ en $90°$."
+    },
+    {
+      "id": "trig_notab_45",
+      "path": [
+        "Valores notables"
+      ],
+      "type": "numeric",
+      "prompt": "¿Cuánto vale $\\sin 45°$? (2 decimales)",
+      "answer": 0.71,
+      "difficulty": 2,
+      "tolerance": 0.01,
+      "theoryRefs": [
+        "t_notables"
+      ],
+      "requires": [
+        "trig_notab_sin"
+      ],
+      "hint": "$\\sin 45° = \\dfrac{\\sqrt2}{2}$.",
+      "explanation": "$\\dfrac{\\sqrt2}{2} \\approx 0.71$ (igual que $\\cos 45°$)."
+    },
+    {
+      "id": "trig_notab_tan60",
+      "path": [
+        "Valores notables"
+      ],
+      "type": "numeric",
+      "prompt": "¿Cuánto vale $\\tan 60°$? (2 decimales)",
+      "answer": 1.73,
+      "difficulty": 3,
+      "tolerance": 0.02,
+      "theoryRefs": [
+        "t_notables"
+      ],
+      "requires": [
+        "trig_notab_cos"
+      ],
+      "hint": "$\\tan 60° = \\dfrac{\\sin 60°}{\\cos 60°} = \\dfrac{\\sqrt3/2}{1/2}$.",
+      "explanation": "$\\tan 60° = \\sqrt3 \\approx 1.73$."
+    },
+    {
+      "id": "trig_graf_cual_seno",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Qué función está representada (parte del origen valiendo $0$ y sube)?",
+      "options": [
+        {
+          "id": "a",
+          "content": "$\\sin x$"
+        },
+        {
+          "id": "b",
+          "content": "$\\cos x$"
+        },
+        {
+          "id": "c",
+          "content": "$\\tan x$"
+        },
+        {
+          "id": "d",
+          "content": "$-\\sin x$"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 1,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          0,
+          6.5
+        ],
+        "yRange": [
+          -1.6,
+          1.6
+        ],
+        "series": [
+          {
+            "fn": "sin(x)",
+            "domain": [
+              0,
+              6.5
+            ],
+            "samples": 90,
+            "color": "blue"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "explanation": "Vale $0$ en $x=0$ y crece: es $\\sin x$ (el coseno partiría de $1$)."
+    },
+    {
+      "id": "trig_graf_periodo",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "numeric",
+      "prompt": "¿Cuál es el periodo de $\\sin x$? (2 decimales)",
+      "answer": 6.28,
+      "difficulty": 2,
+      "tolerance": 0.02,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          0,
+          6.5
+        ],
+        "yRange": [
+          -1.6,
+          1.6
+        ],
+        "series": [
+          {
+            "fn": "sin(x)",
+            "domain": [
+              0,
+              6.5
+            ],
+            "samples": 90,
+            "color": "blue"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_cual_seno"
+      ],
+      "hint": "Una onda completa dura $2\\pi$.",
+      "explanation": "El periodo de $\\sin x$ y $\\cos x$ es $2\\pi \\approx 6.28$."
+    },
+    {
+      "id": "trig_graf_amplitud",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "numeric",
+      "prompt": "¿Cuál es la amplitud de $y = 2\\sin x$?",
+      "answer": 2,
+      "difficulty": 2,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          0,
+          6.5
+        ],
+        "yRange": [
+          -2.4,
+          2.4
+        ],
+        "series": [
+          {
+            "fn": "2*sin(x)",
+            "domain": [
+              0,
+              6.5
+            ],
+            "samples": 90,
+            "color": "blue"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_periodo"
+      ],
+      "hint": "La amplitud es el coeficiente $|A|$.",
+      "explanation": "En $y = A\\sin x$ la amplitud es $|A| = 2$: la onda oscila entre $-2$ y $2$."
+    },
+    {
+      "id": "trig_graf_max",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "graph_point",
+      "prompt": "Marca el **máximo** de $y = \\sin x$ en el intervalo $[0, 2\\pi]$:",
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          0,
+          6.5
+        ],
+        "yRange": [
+          -1.6,
+          1.6
+        ],
+        "series": [
+          {
+            "fn": "sin(x)",
+            "domain": [
+              0,
+              6.5
+            ],
+            "samples": 90,
+            "color": "blue"
+          }
+        ]
+      },
+      "points": [
+        {
+          "id": "m",
+          "label": "máx",
+          "target": [
+            1.571,
+            1
+          ],
+          "start": [
+            4.5,
+            -1
+          ],
+          "tolerance": 0.45
+        }
+      ],
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_periodo"
+      ],
+      "hint": "El seno alcanza su valor máximo ($1$) en $x = \\dfrac{\\pi}{2} \\approx 1.57$.",
+      "explanation": "El máximo es $\\left(\\tfrac{\\pi}{2},\\ 1\\right) \\approx (1.57,\\ 1)$."
+    },
+    {
+      "id": "trig_graf_cero_cos",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "graph_point",
+      "prompt": "Marca el **primer cero** de $y = \\cos x$ para $x > 0$:",
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          0,
+          6.5
+        ],
+        "yRange": [
+          -1.6,
+          1.6
+        ],
+        "series": [
+          {
+            "fn": "cos(x)",
+            "domain": [
+              0,
+              6.5
+            ],
+            "samples": 90,
+            "color": "grape"
+          }
+        ]
+      },
+      "points": [
+        {
+          "id": "z",
+          "label": "cero",
+          "target": [
+            1.571,
+            0
+          ],
+          "start": [
+            4.5,
+            1
+          ],
+          "tolerance": 0.45
+        }
+      ],
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_max"
+      ],
+      "hint": "El coseno cruza el eje por primera vez en $x = \\dfrac{\\pi}{2}$.",
+      "explanation": "$\\cos x = 0$ por primera vez en $x = \\tfrac{\\pi}{2} \\approx 1.57$; ahí la gráfica corta el eje."
+    },
+    {
+      "id": "trig_graf_tan_asintota",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Por qué la tangente tiene asíntotas verticales?",
+      "options": [
+        {
+          "id": "a",
+          "content": "Porque $\\cos x = 0$ y la división se dispara"
+        },
+        {
+          "id": "b",
+          "content": "Porque $\\sin x = 0$"
+        },
+        {
+          "id": "c",
+          "content": "Porque es una función par"
+        },
+        {
+          "id": "d",
+          "content": "Porque su amplitud es infinita"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 3,
+      "figure": {
+        "kind": "plot",
+        "xRange": [
+          -1.7,
+          4.9
+        ],
+        "yRange": [
+          -4,
+          4
+        ],
+        "series": [
+          {
+            "fn": "tan(x)",
+            "domain": [
+              -1.7,
+              4.9
+            ],
+            "samples": 200,
+            "color": "teal"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              1.5707963267948966,
+              -4
+            ],
+            "to": [
+              1.5707963267948966,
+              4
+            ],
+            "dashed": true,
+            "color": "gray"
+          },
+          {
+            "from": [
+              -1.5707963267948966,
+              -4
+            ],
+            "to": [
+              -1.5707963267948966,
+              4
+            ],
+            "dashed": true,
+            "color": "gray"
+          },
+          {
+            "from": [
+              4.71238898038469,
+              -4
+            ],
+            "to": [
+              4.71238898038469,
+              4
+            ],
+            "dashed": true,
+            "color": "gray"
+          }
+        ]
+      },
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_cual_seno"
+      ],
+      "explanation": "$\\tan x = \\dfrac{\\sin x}{\\cos x}$: donde $\\cos x = 0$ (en $\\pm\\tfrac{\\pi}{2}, \\pm\\tfrac{3\\pi}{2}\\dots$) no está definida y aparece una asíntota."
+    },
+    {
+      "id": "trig_graf_transform",
+      "path": [
+        "Gráficas"
+      ],
+      "type": "multi_part",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_graf_amplitud"
+      ],
+      "prompt": "Analiza la función $y = 3\\sin(2x)$.",
+      "parts": [
+        {
+          "id": "amp",
+          "type": "numeric",
+          "prompt": "Amplitud:",
+          "answer": 3,
+          "explanation": "$|A| = 3$."
+        },
+        {
+          "id": "per",
+          "type": "numeric",
+          "prompt": "Periodo (2 decimales):",
+          "answer": 3.14,
+          "tolerance": 0.02,
+          "explanation": "Periodo $= \\dfrac{2\\pi}{B} = \\dfrac{2\\pi}{2} = \\pi \\approx 3.14$."
+        }
+      ],
+      "explanation": "Amplitud $3$ (coeficiente) y periodo $\\pi$ (el $2$ comprime la onda a la mitad)."
+    },
+    {
+      "id": "trig_id_pitagorica",
+      "path": [
+        "Identidades"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_identidades"
+      ],
+      "conceptId": "identidad_pitagorica",
+      "prompt": "Completa la identidad pitagórica fundamental:",
+      "template": "[[a]] $+$ [[b]] $= 1$",
+      "tokens": [
+        "$\\sin^2(x)$",
+        "$\\cos^2(x)$",
+        "$\\tan^2(x)$",
+        "$\\sec^2(x)$"
+      ],
+      "solution": {
+        "a": "$\\sin^2(x)$",
+        "b": "$\\cos^2(x)$"
+      },
+      "commutativeGroups": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "hint": "Es Pitágoras aplicado al triángulo del círculo unitario (radio $1$).",
+      "explanation": "En el círculo unitario los catetos son $\\sin x$ y $\\cos x$; por Pitágoras $\\sin^2 x + \\cos^2 x = 1$."
+    },
+    {
+      "id": "trig_id_cociente",
+      "path": [
+        "Identidades"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_identidades"
+      ],
+      "requires": [
+        "trig_id_pitagorica"
+      ],
+      "prompt": "Completa la identidad de cociente:",
+      "template": "$\\tan(x) =$ [[a]] $/$ [[b]]",
+      "tokens": [
+        "$\\sin(x)$",
+        "$\\cos(x)$",
+        "$1$",
+        "$\\sec(x)$"
+      ],
+      "solution": {
+        "a": "$\\sin(x)$",
+        "b": "$\\cos(x)$"
+      },
+      "explanation": "La tangente es el cociente del seno entre el coseno."
+    },
+    {
+      "id": "trig_id_reciprocas",
+      "path": [
+        "Identidades"
+      ],
+      "type": "matching",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_identidades"
+      ],
+      "requires": [
+        "trig_id_cociente"
+      ],
+      "prompt": "Empareja cada razón recíproca con su definición:",
+      "pairs": [
+        {
+          "id": "sec",
+          "left": "$\\sec x$",
+          "right": "$1/\\cos x$"
+        },
+        {
+          "id": "csc",
+          "left": "$\\csc x$",
+          "right": "$1/\\sin x$"
+        },
+        {
+          "id": "cot",
+          "left": "$\\cot x$",
+          "right": "$1/\\tan x$"
+        }
+      ],
+      "explanation": "Secante, cosecante y cotangente son los inversos de coseno, seno y tangente."
+    },
+    {
+      "id": "trig_id_paridad",
+      "path": [
+        "Identidades"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Cuál de estas afirmaciones sobre la paridad es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "content": "$\\sin(-x) = -\\sin(x)$"
+        },
+        {
+          "id": "b",
+          "content": "$\\cos(-x) = -\\cos(x)$"
+        },
+        {
+          "id": "c",
+          "content": "$\\sin(-x) = \\sin(x)$"
+        },
+        {
+          "id": "d",
+          "content": "$\\tan(-x) = \\tan(x)$"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_identidades"
+      ],
+      "requires": [
+        "trig_id_pitagorica"
+      ],
+      "explanation": "El seno es impar: $\\sin(-x) = -\\sin(x)$. El coseno es par y la tangente, impar."
+    },
+    {
+      "id": "trig_id_rango",
+      "path": [
+        "Identidades"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Qué funciones tienen recorrido acotado en $[-1, 1]$? (puede haber varias)",
+      "options": [
+        {
+          "id": "a",
+          "content": "$\\sin(x)$"
+        },
+        {
+          "id": "b",
+          "content": "$\\cos(x)$"
+        },
+        {
+          "id": "c",
+          "content": "$\\tan(x)$"
+        },
+        {
+          "id": "d",
+          "content": "$\\sec(x)$"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "b"
+      ],
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_identidades",
+        "t_graficas"
+      ],
+      "requires": [
+        "trig_id_paridad"
+      ],
+      "explanation": "Seno y coseno están acotados en $[-1,1]$; tangente y secante no lo están."
+    },
+    {
+      "id": "trig_id_deriv",
+      "path": [
+        "Identidades"
+      ],
+      "type": "derivation",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_identidades",
+        "t_circulo"
+      ],
+      "requires": [
+        "trig_id_pitagorica"
+      ],
+      "prompt": "Justifica cómo la identidad pitagórica sale del círculo unitario:",
+      "goal": "$\\sin^2\\theta + \\cos^2\\theta = 1$",
+      "justifications": [
+        {
+          "id": "coords",
+          "content": "El punto del círculo unitario es $(\\cos\\theta, \\sin\\theta)$"
+        },
+        {
+          "id": "ecuacion",
+          "content": "Todo punto del círculo de radio 1 cumple $x^2 + y^2 = 1$"
+        },
+        {
+          "id": "sustituir",
+          "content": "Sustituyo $x = \\cos\\theta$, $y = \\sin\\theta$"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "statement": "$P = (\\cos\\theta,\\ \\sin\\theta)$",
+          "justificationId": "coords"
+        },
+        {
+          "id": "r2",
+          "statement": "$x^2 + y^2 = 1$",
+          "justificationId": "ecuacion"
+        },
+        {
+          "id": "r3",
+          "statement": "$\\cos^2\\theta + \\sin^2\\theta = 1$",
+          "justificationId": "sustituir"
+        }
+      ],
+      "explanation": "El punto está en el círculo de radio $1$, cuya ecuación $x^2+y^2=1$ se convierte en la identidad al sustituir las coordenadas."
+    },
+    {
+      "id": "trig_suma_coseno",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "conceptId": "suma_angulos",
+      "prompt": "Completa la fórmula del coseno de una suma:",
+      "template": "$\\cos(a+b) = \\cos a\\cos b$ [[op]] $\\sin a\\sin b$",
+      "tokens": [
+        "$-$",
+        "$+$",
+        "$\\times$"
+      ],
+      "solution": {
+        "op": "$-$"
+      },
+      "explanation": "$\\cos(a+b) = \\cos a\\cos b - \\sin a\\sin b$: el signo menos la distingue de la del seno."
+    },
+    {
+      "id": "trig_suma_seno",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "requires": [
+        "trig_suma_coseno"
+      ],
+      "conceptId": "suma_angulos",
+      "prompt": "Completa la fórmula del seno de una suma:",
+      "template": "$\\sin(a+b) = \\sin a\\cos b$ [[op]] $\\cos a\\sin b$",
+      "tokens": [
+        "$+$",
+        "$-$",
+        "$\\times$"
+      ],
+      "solution": {
+        "op": "$+$"
+      },
+      "explanation": "$\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b$: aquí el signo es $+$."
+    },
+    {
+      "id": "trig_doble_seno",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "requires": [
+        "trig_suma_seno"
+      ],
+      "conceptId": "angulo_doble",
+      "prompt": "Reconstruye la fórmula del seno del ángulo doble:",
+      "template": "$\\sin(2x) =$ [[a]] [[b]] [[c]]",
+      "tokens": [
+        "$2$",
+        "$\\sin(x)$",
+        "$\\cos(x)$",
+        "$\\tan(x)$"
+      ],
+      "solution": {
+        "a": "$2$",
+        "b": "$\\sin(x)$",
+        "c": "$\\cos(x)$"
+      },
+      "commutativeGroups": [
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "explanation": "$\\sin(2x) = 2\\sin x\\cos x$: sale de la suma con $a=b=x$."
+    },
+    {
+      "id": "trig_doble_coseno",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "multiple_choice",
+      "prompt": "¿Cuál es una forma correcta de $\\cos(2x)$?",
+      "options": [
+        {
+          "id": "a",
+          "content": "$\\cos^2 x - \\sin^2 x$"
+        },
+        {
+          "id": "b",
+          "content": "$2\\cos x\\sin x$"
+        },
+        {
+          "id": "c",
+          "content": "$\\cos^2 x + \\sin^2 x$"
+        },
+        {
+          "id": "d",
+          "content": "$1 - 2\\cos^2 x$"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "requires": [
+        "trig_doble_seno"
+      ],
+      "explanation": "$\\cos(2x) = \\cos^2 x - \\sin^2 x$ (equivalente a $1 - 2\\sin^2 x$ o $2\\cos^2 x - 1$)."
+    },
+    {
+      "id": "trig_cloze_doble",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "cloze",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "requires": [
+        "trig_doble_seno"
+      ],
+      "conceptId": "angulo_doble",
+      "prompt": "Completa la deducción del seno del ángulo doble:",
+      "blocks": [
+        {
+          "kind": "text",
+          "content": "Partimos del seno de una suma:"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b"
+        },
+        {
+          "kind": "text",
+          "content": "Tomando [[sust]], el ángulo $a+b$ se vuelve $2x$ y queda:"
+        },
+        {
+          "kind": "math",
+          "content": "\\sin(2x) = \\sin x \\cos x + \\cos x \\sin x"
+        },
+        {
+          "kind": "text",
+          "content": "Como los dos sumandos son iguales, agrupándolos obtenemos [[resultado]]."
+        }
+      ],
+      "tokens": [
+        "$a = b = x$",
+        "$a = 2x,\\ b = 0$",
+        "$\\sin(2x) = 2\\sin x \\cos x$",
+        "$\\sin(2x) = \\sin^2 x$"
+      ],
+      "solution": {
+        "sust": "$a = b = x$",
+        "resultado": "$\\sin(2x) = 2\\sin x \\cos x$"
+      },
+      "explanation": "Al hacer $a=b=x$ los dos productos cruzados coinciden y su suma da el factor $2$."
+    },
+    {
+      "id": "trig_suma_cos75",
+      "path": [
+        "Suma y ángulo doble"
+      ],
+      "type": "numeric",
+      "prompt": "Usando $\\cos 75° = \\cos(45°+30°)$, calcula $\\cos 75°$. (2 decimales)",
+      "answer": 0.26,
+      "difficulty": 4,
+      "tolerance": 0.02,
+      "theoryRefs": [
+        "t_suma"
+      ],
+      "requires": [
+        "trig_doble_coseno"
+      ],
+      "hint": "$\\cos45°\\cos30° - \\sin45°\\sin30°$.",
+      "explanation": "$\\cos75° = \\tfrac{\\sqrt2}{2}\\tfrac{\\sqrt3}{2} - \\tfrac{\\sqrt2}{2}\\tfrac12 = \\tfrac{\\sqrt6-\\sqrt2}{4} \\approx 0.26$."
+    },
+    {
+      "id": "trig_ec_basica",
+      "path": [
+        "Ecuaciones"
+      ],
+      "type": "numeric",
+      "prompt": "¿Cuál es la menor solución positiva (en radianes) de $\\sin x = \\dfrac{1}{2}$? (2 decimales)",
+      "answer": 0.52,
+      "difficulty": 2,
+      "theoryRefs": [
+        "t_ecuaciones",
+        "t_notables"
+      ],
+      "hint": "$\\sin\\tfrac{\\pi}{6} = \\tfrac12$.",
+      "explanation": "$x = \\dfrac{\\pi}{6} \\approx 0.52$ (la otra solución en $[0,2\\pi)$ es $\\tfrac{5\\pi}{6}$)."
+    },
+    {
+      "id": "trig_ec_homogeneizar",
+      "path": [
+        "Ecuaciones"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_ecuaciones",
+        "t_identidades"
+      ],
+      "requires": [
+        "trig_ec_basica"
+      ],
+      "conceptId": "identidad_pitagorica",
+      "prompt": "Para resolver $2\\cos^2 x + 3\\sin x - 3 = 0$, ¿qué sustitución la deja toda en senos?",
+      "template": "$2($ [[a]] $) + 3\\sin x - 3 = 0$",
+      "tokens": [
+        "$1 - \\sin^2 x$",
+        "$1 + \\tan^2 x$",
+        "$1 - \\cos^2 x$",
+        "$\\sin 2x$"
+      ],
+      "solution": {
+        "a": "$1 - \\sin^2 x$"
+      },
+      "explanation": "Como $\\cos^2 x = 1 - \\sin^2 x$, todo queda en función de $\\sin x$."
+    },
+    {
+      "id": "trig_ec_doble_orden",
+      "path": [
+        "Ecuaciones"
+      ],
+      "type": "sequence_order",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_ecuaciones",
+        "t_suma"
+      ],
+      "requires": [
+        "trig_ec_homogeneizar"
+      ],
+      "conceptId": "angulo_doble",
+      "prompt": "Ordena los pasos para resolver $\\sin(2x) - \\cos x = 0$ en $[0, 2\\pi)$:",
+      "steps": [
+        {
+          "id": "s1",
+          "content": "Sustituir $\\sin(2x) = 2\\sin x\\cos x$."
+        },
+        {
+          "id": "s2",
+          "content": "Reescribir como $2\\sin x\\cos x - \\cos x = 0$."
+        },
+        {
+          "id": "s3",
+          "content": "Factorizar: $\\cos x\\,(2\\sin x - 1) = 0$."
+        },
+        {
+          "id": "s4",
+          "content": "Resolver $\\cos x = 0$ y $\\sin x = 1/2$ por separado."
+        }
+      ],
+      "explanation": "Sustituir el ángulo doble permite sacar factor común $\\cos x$ y reducir a dos ecuaciones elementales."
+    },
+    {
+      "id": "trig_ec_deriv",
+      "path": [
+        "Ecuaciones"
+      ],
+      "type": "derivation",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_ecuaciones"
+      ],
+      "requires": [
+        "trig_ec_basica"
+      ],
+      "conceptId": "ecuaciones_trigonometricas",
+      "prompt": "Justifica cada paso al resolver la ecuación en $[0, 2\\pi)$:",
+      "goal": "$x = \\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}$",
+      "justifications": [
+        {
+          "id": "partida",
+          "content": "Ecuación de partida"
+        },
+        {
+          "id": "despejo",
+          "content": "Despejo $\\sin x$"
+        },
+        {
+          "id": "valores",
+          "content": "Ángulos de $[0,2\\pi)$ con seno $1/2$"
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "statement": "$2\\sin x - 1 = 0$",
+          "justificationId": "partida"
+        },
+        {
+          "id": "r2",
+          "statement": "$\\sin x = \\dfrac{1}{2}$",
+          "justificationId": "despejo"
+        },
+        {
+          "id": "r3",
+          "statement": "$x = \\dfrac{\\pi}{6}$ o $x = \\dfrac{5\\pi}{6}$",
+          "justificationId": "valores"
+        }
+      ],
+      "explanation": "Se aísla $\\sin x = 1/2$ y se buscan los dos ángulos del intervalo con ese seno."
+    },
+    {
+      "id": "trig_app_seno_ley",
+      "path": [
+        "Aplicaciones"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_aplicaciones"
+      ],
+      "prompt": "Completa el teorema del seno:",
+      "template": "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} =$ [[x]]",
+      "tokens": [
+        "$\\dfrac{c}{\\sin C}$",
+        "$\\dfrac{\\sin C}{c}$",
+        "$c\\sin C$",
+        "$\\dfrac{c}{\\cos C}$"
+      ],
+      "solution": {
+        "x": "$\\dfrac{c}{\\sin C}$"
+      },
+      "explanation": "Cada lado dividido por el seno de su ángulo opuesto da la misma constante."
+    },
+    {
+      "id": "trig_app_coseno_ley",
+      "path": [
+        "Aplicaciones"
+      ],
+      "type": "puzzle_drag",
+      "difficulty": 3,
+      "theoryRefs": [
+        "t_aplicaciones"
+      ],
+      "requires": [
+        "trig_app_seno_ley"
+      ],
+      "prompt": "Completa el teorema del coseno:",
+      "template": "$c^2 = a^2 + b^2 -$ [[x]]",
+      "tokens": [
+        "$2ab\\cos C$",
+        "$2ab\\sin C$",
+        "$2ab$",
+        "$ab\\cos C$"
+      ],
+      "solution": {
+        "x": "$2ab\\cos C$"
+      },
+      "explanation": "$c^2 = a^2 + b^2 - 2ab\\cos C$; si $C = 90°$ el término se anula y se recupera Pitágoras."
+    },
+    {
+      "id": "trig_app_escalera",
+      "path": [
+        "Aplicaciones"
+      ],
+      "type": "numeric",
+      "prompt": "Una escalera de $5$ m apoyada forma $60°$ con el suelo. ¿Qué altura alcanza en la pared? (2 decimales)",
+      "answer": 4.33,
+      "difficulty": 3,
+      "tolerance": 0.03,
+      "theoryRefs": [
+        "t_triangulo"
+      ],
+      "requires": [
+        "trig_notab_tan60"
+      ],
+      "hint": "Altura $= 5\\sin 60°$.",
+      "explanation": "Altura $= 5\\sin 60° = 5\\cdot\\tfrac{\\sqrt3}{2} \\approx 4.33$ m."
+    },
+    {
+      "id": "trig_app_coseno_calc",
+      "path": [
+        "Aplicaciones"
+      ],
+      "type": "multi_part",
+      "difficulty": 4,
+      "theoryRefs": [
+        "t_aplicaciones"
+      ],
+      "requires": [
+        "trig_app_coseno_ley"
+      ],
+      "prompt": "En un triángulo con $a = 5$, $b = 8$ y ángulo $C = 60°$ entre ellos, halla el lado $c$.",
+      "parts": [
+        {
+          "id": "cuad",
+          "type": "numeric",
+          "prompt": "Valor de $c^2 = a^2 + b^2 - 2ab\\cos 60°$:",
+          "answer": 49,
+          "tolerance": 0.5,
+          "explanation": "$25 + 64 - 2\\cdot5\\cdot8\\cdot0.5 = 89 - 40 = 49$."
+        },
+        {
+          "id": "lado",
+          "type": "numeric",
+          "prompt": "Valor de $c$:",
+          "answer": 7,
+          "tolerance": 0.05,
+          "explanation": "$c = \\sqrt{49} = 7$."
+        }
+      ],
+      "explanation": "Con el teorema del coseno: $c^2 = 25 + 64 - 40 = 49$, así que $c = 7$."
+    }
+  ]
+}

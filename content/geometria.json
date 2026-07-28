@@ -1,0 +1,141 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "geometria-basica",
+  "title": "Geometría básica",
+  "path": ["Matemáticas", "Geometría"],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Triángulos, ángulos, áreas y polígonos."
+  },
+  "exercises": [
+    {
+      "id": "geo_hotspot_triangulo",
+      "path": ["Triángulos"],
+      "type": "hotspot",
+      "prompt": "Etiqueta cada lado del triángulo rectángulo:",
+      "conceptId": "triangulo_rectangulo",
+      "difficulty": 2,
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'><polygon points='25,135 185,135 25,25' fill='none' stroke='#888' stroke-width='2'/><path d='M25,120 L40,120 L40,135' fill='none' stroke='#888' stroke-width='1.5'/></svg>",
+      "labels": [
+        { "id": "hip", "content": "Hipotenusa" },
+        { "id": "cat", "content": "Cateto" }
+      ],
+      "targets": [
+        { "id": "t_base", "x": 0.525, "y": 0.86, "labelId": "cat" },
+        { "id": "t_altura", "x": 0.125, "y": 0.5, "labelId": "cat" },
+        { "id": "t_hip", "x": 0.55, "y": 0.5, "labelId": "hip" }
+      ],
+      "explanation": "En un triángulo rectángulo, los dos lados que forman el ángulo recto son los catetos, y el lado opuesto (el más largo) es la hipotenusa."
+    },
+    {
+      "id": "geo_multi_pitagoras",
+      "path": ["Triángulos"],
+      "type": "multi_part",
+      "prompt": "Un triángulo rectángulo tiene catetos de $3$ y $4$:",
+      "conceptId": "teorema_pitagoras",
+      "difficulty": 2,
+      "parts": [
+        {
+          "id": "p_hip",
+          "type": "numeric",
+          "prompt": "¿Cuánto mide la hipotenusa?",
+          "answer": 5,
+          "explanation": "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
+        },
+        {
+          "id": "p_teo",
+          "type": "multiple_choice",
+          "prompt": "¿Qué teorema permite calcularla?",
+          "options": [
+            { "id": "a", "content": "Teorema de Pitágoras" },
+            { "id": "b", "content": "Teorema de Tales" },
+            { "id": "c", "content": "Teorema del coseno" }
+          ],
+          "correctOptionIds": ["a"]
+        }
+      ],
+      "explanation": "El teorema de Pitágoras relaciona los catetos con la hipotenusa: $h^2 = a^2 + b^2$."
+    },
+    {
+      "id": "geo_text_equilatero",
+      "path": ["Triángulos"],
+      "type": "text_input",
+      "prompt": "¿Cómo se llama un triángulo con los tres lados iguales?",
+      "conceptId": "clasificacion_triangulos",
+      "difficulty": 1,
+      "answers": ["equilátero", "equilatero", "triángulo equilátero"],
+      "explanation": "Equilátero (tres lados iguales). Con dos lados iguales es isósceles; con todos distintos, escaleno."
+    },
+    {
+      "id": "geo_num_angulos",
+      "path": ["Ángulos"],
+      "type": "numeric",
+      "prompt": "¿Cuánto suman los ángulos internos de un triángulo?",
+      "conceptId": "suma_angulos_triangulo",
+      "difficulty": 1,
+      "answer": 180,
+      "unit": "°",
+      "explanation": "La suma de los ángulos internos de cualquier triángulo es siempre 180°."
+    },
+    {
+      "id": "geo_match_areas",
+      "path": ["Áreas"],
+      "type": "matching",
+      "prompt": "Empareja cada figura con la fórmula de su área:",
+      "conceptId": "areas",
+      "difficulty": 2,
+      "pairs": [
+        { "id": "cuadrado", "left": "Cuadrado (lado $l$)", "right": "$l^2$" },
+        { "id": "rectangulo", "left": "Rectángulo ($b \\times h$)", "right": "$b \\cdot h$" },
+        { "id": "triangulo", "left": "Triángulo (base $b$, altura $h$)", "right": "$\\dfrac{b \\cdot h}{2}$" },
+        { "id": "circulo", "left": "Círculo (radio $r$)", "right": "$\\pi r^2$" }
+      ],
+      "explanation": "Cada figura tiene su fórmula de área característica."
+    },
+    {
+      "id": "geo_mc_poligono_regular",
+      "path": ["Polígonos"],
+      "type": "multiple_choice",
+      "prompt": "¿Qué caracteriza a un polígono regular?",
+      "conceptId": "poligonos",
+      "difficulty": 2,
+      "options": [
+        { "id": "a", "content": "Todos sus lados y ángulos son iguales" },
+        { "id": "b", "content": "Solo sus lados son iguales" },
+        { "id": "c", "content": "Solo sus ángulos son iguales" },
+        { "id": "d", "content": "Tiene exactamente cuatro lados" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "Un polígono regular es equilátero (lados iguales) y equiángulo (ángulos iguales) a la vez."
+    },
+    {
+      "id": "geo_cloze_suma_angulos",
+      "path": ["Ángulos"],
+      "type": "cloze",
+      "prompt": "Completa la demostración de que los ángulos de un triángulo suman $180°$:",
+      "conceptId": "suma_angulos_triangulo",
+      "difficulty": 3,
+      "blocks": [
+        { "kind": "text", "content": "Traza por un vértice una recta [[paralela]] al lado opuesto. Los tres ángulos que se forman sobre esa recta suman un ángulo llano:" },
+        { "kind": "math", "content": "\\alpha' + \\gamma + \\beta' = 180^\\circ" },
+        { "kind": "text", "content": "Por ángulos [[alternos]], se cumple $\\alpha' = \\alpha$ y $\\beta' = \\beta$, donde $\\alpha$ y $\\beta$ son dos ángulos del triángulo." },
+        { "kind": "text", "content": "Sustituyendo, los ángulos del triángulo cumplen [[suma]]." },
+        { "kind": "note", "content": "La clave es la recta auxiliar paralela al lado opuesto." }
+      ],
+      "tokens": [
+        "paralela",
+        "perpendicular",
+        "alternos internos",
+        "opuestos por el vértice",
+        "$\\alpha + \\beta + \\gamma = 180^\\circ$",
+        "$\\alpha + \\beta + \\gamma = 360^\\circ$"
+      ],
+      "solution": {
+        "paralela": "paralela",
+        "alternos": "alternos internos",
+        "suma": "$\\alpha + \\beta + \\gamma = 180^\\circ$"
+      },
+      "explanation": "La recta auxiliar paralela transporta dos de los ángulos del triángulo (por alternos internos) junto al tercero, formando un ángulo llano de $180°$."
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Trigonométrico | Identidades y Ecuaciones</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+            --slot-bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Tipografía para matemáticas */
+        .math {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .card-header {
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Área del puzzle (donde se sueltan las piezas) */
+        .puzzle-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            min-height: 60px;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+        }
+
+        .slot {
+            width: 80px;
+            height: 45px;
+            background-color: var(--slot-bg);
+            border: 2px dashed #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .slot.drag-over {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+            transform: scale(1.05);
+        }
+
+        .static-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 0 0.5rem;
+        }
+
+        /* Área de opciones (de donde se arrastran las piezas) */
+        .options-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            min-height: 50px;
+        }
+
+        .draggable-piece {
+            padding: 0.5rem 1rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: grab;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            user-select: none;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .draggable-piece:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+
+        /* Estados de validación */
+        .success-pulse { animation: pulseSuccess 0.5s ease; }
+        .error-shake { animation: shakeError 0.4s ease; }
+
+        @keyframes pulseSuccess {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        .next-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .next-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .next-btn:hover { background-color: var(--primary-hover); }
+        
+        .feedback {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            min-height: 24px;
+        }
+        
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: var(--error); }
+
+        .progress {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card" id="app-card">
+            <div class="progress" id="progress-indicator">Nivel 1 / X</div>
+            <div class="card-header">
+                <h1 class="card-title" id="level-title">Título</h1>
+                <p class="card-subtitle" id="level-desc">Descripción</p>
+            </div>
+            
+            <div class="puzzle-area" id="puzzle-area">
+                <!-- Los slots y texto estático se inyectan aquí -->
+            </div>
+
+            <div class="options-area" id="options-area">
+                <!-- Las piezas arrastrables se inyectan aquí -->
+            </div>
+
+            <div class="feedback" id="feedback-msg"></div>
+            <button class="next-btn" id="next-btn">Siguiente Ejercicio ➔</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Estructura de los niveles:
+         * template: define la estructura visual del puzzle.
+         * "[_]" representa un slot donde se puede soltar una pieza.
+         * Cualquier otro texto se renderiza como texto estático (matemático).
+         */
+        const niveles = [
+            {
+                tipo: 'identidad',
+                titulo: 'Identidad Pitagórica Fundamental',
+                descripcion: 'Arrastra los términos correctos para formar la identidad principal.',
+                template: ' [ ] + [ ] = [ ] ',
+                opciones: ['sin²(x)', 'cos²(x)', '1', 'tan²(x)', '0', 'sec²(x)'],
+                // Se aceptan ambas permutaciones por la conmutatividad de la suma
+                solucionesValidas: [
+                    ['sin²(x)', 'cos²(x)', '1'],
+                    ['cos²(x)', 'sin²(x)', '1']
+                ]
+            },
+            {
+                tipo: 'ecuacion',
+                titulo: 'Resolución: Paso 1',
+                descripcion: 'Resuelve: 2cos²(x) + 3sin(x) - 3 = 0. ¿Qué identidad aplicas para homogeneizar la ecuación a senos?',
+                template: ' 2 ( [ ] ) + 3sin(x) - 3 = 0 ',
+                opciones: ['1 - sin²(x)', '1 + tan²(x)', 'sin(2x)', '1 - cos²(x)'],
+                solucionesValidas: [
+                    ['1 - sin²(x)']
+                ]
+            },
+            {
+                tipo: 'identidad',
+                titulo: 'Identidad del Ángulo Doble (Seno)',
+                descripcion: 'Reconstruye la fórmula para el seno del ángulo doble.',
+                template: ' sin(2x) = [ ] [ ] [ ] ',
+                opciones: ['2', 'sin(x)', 'cos(x)', 'tan(x)', '1/2', '+'],
+                solucionesValidas: [
+                    ['2', 'sin(x)', 'cos(x)'],
+                    ['2', 'cos(x)', 'sin(x)']
+                ]
+            },
+            {
+                tipo: 'ecuacion',
+                titulo: 'Resolución: Ángulo Doble',
+                descripcion: 'Resuelve: sin(2x) - cos(x) = 0. Sustituye el ángulo doble para poder factorizar.',
+                template: ' [ ] - cos(x) = 0 ',
+                opciones: ['2sin(x)cos(x)', 'cos²(x)-sin²(x)', '1-2sin²(x)'],
+                solucionesValidas: [
+                    ['2sin(x)cos(x)']
+                ]
+            }
+        ];
+
+        class TrigApp {
+            constructor(niveles) {
+                this.niveles = niveles;
+                this.nivelActual = 0;
+                
+                // Elementos del DOM
+                this.dom = {
+                    card: document.getElementById('app-card'),
+                    progress: document.getElementById('progress-indicator'),
+                    title: document.getElementById('level-title'),
+                    desc: document.getElementById('level-desc'),
+                    puzzleArea: document.getElementById('puzzle-area'),
+                    optionsArea: document.getElementById('options-area'),
+                    feedback: document.getElementById('feedback-msg'),
+                    nextBtn: document.getElementById('next-btn')
+                };
+
+                this.bindEvents();
+                this.renderNivel();
+            }
+
+            bindEvents() {
+                this.dom.nextBtn.addEventListener('click', () => this.siguienteNivel());
+            }
+
+            renderNivel() {
+                const nivel = this.niveles[this.nivelActual];
+                
+                // Limpiar estado
+                this.dom.puzzleArea.innerHTML = '';
+                this.dom.optionsArea.innerHTML = '';
+                this.dom.feedback.textContent = '';
+                this.dom.feedback.className = 'feedback';
+                this.dom.nextBtn.classList.remove('visible');
+                
+                // Textos
+                this.dom.progress.textContent = `Ejercicio ${this.nivelActual + 1} de ${this.niveles.length}`;
+                this.dom.title.textContent = nivel.titulo;
+                this.dom.desc.textContent = nivel.descripcion;
+
+                // Parsear template "[ ]"
+                const partes = nivel.template.split(/(\[\s*\])/);
+                let slotIndex = 0;
+
+                partes.forEach(parte => {
+                    if (parte.trim() === '[]' || parte.trim() === '[ ]') {
+                        // Crear Slot
+                        const slot = document.createElement('div');
+                        slot.className = 'slot';
+                        slot.dataset.index = slotIndex++;
+                        
+                        // Eventos Drag & Drop para el Slot
+                        slot.addEventListener('dragover', (e) => this.handleDragOver(e, slot));
+                        slot.addEventListener('dragleave', (e) => this.handleDragLeave(e, slot));
+                        slot.addEventListener('drop', (e) => this.handleDrop(e, slot));
+                        
+                        // Permitir devolver la pieza haciendo click en ella
+                        slot.addEventListener('click', (e) => {
+                            if (slot.children.length > 0) {
+                                const piece = slot.children[0];
+                                this.dom.optionsArea.appendChild(piece);
+                                this.verificarEstado();
+                            }
+                        });
+
+                        this.dom.puzzleArea.appendChild(slot);
+                    } else if (parte.trim() !== '') {
+                        // Crear Texto Estático
+                        const span = document.createElement('span');
+                        span.className = 'static-text math';
+                        span.textContent = parte;
+                        this.dom.puzzleArea.appendChild(span);
+                    }
+                });
+
+                // Crear Piezas (mezcladas aleatoriamente)
+                const opcionesMezcladas = [...nivel.opciones].sort(() => Math.random() - 0.5);
+                
+                opcionesMezcladas.forEach((opcion, index) => {
+                    const piece = document.createElement('div');
+                    piece.className = 'draggable-piece math';
+                    piece.draggable = true;
+                    piece.textContent = opcion;
+                    piece.dataset.value = opcion;
+                    piece.id = `piece-${index}`;
+
+                    // Evento DragStart
+                    piece.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', piece.id);
+                        setTimeout(() => piece.style.opacity = '0.4', 0);
+                    });
+
+                    piece.addEventListener('dragend', () => {
+                        piece.style.opacity = '1';
+                    });
+
+                    this.dom.optionsArea.appendChild(piece);
+                });
+                
+                // Animación de entrada
+                this.dom.card.style.opacity = 0;
+                this.dom.card.style.transform = 'translateY(10px)';
+                requestAnimationFrame(() => {
+                    this.dom.card.style.opacity = 1;
+                    this.dom.card.style.transform = 'translateY(0)';
+                });
+            }
+
+            handleDragOver(e, slot) {
+                e.preventDefault(); // Necesario para permitir el drop
+                if (slot.children.length === 0) {
+                    slot.classList.add('drag-over');
+                }
+            }
+
+            handleDragLeave(e, slot) {
+                slot.classList.remove('drag-over');
+            }
+
+            handleDrop(e, slot) {
+                e.preventDefault();
+                slot.classList.remove('drag-over');
+
+                const pieceId = e.dataTransfer.getData('text/plain');
+                const piece = document.getElementById(pieceId);
+
+                // Si el slot está vacío, colocamos la pieza
+                if (slot.children.length === 0 && piece) {
+                    slot.appendChild(piece);
+                    this.verificarEstado();
+                }
+            }
+
+            verificarEstado() {
+                const slots = Array.from(this.dom.puzzleArea.querySelectorAll('.slot'));
+                const todasLlenas = slots.every(slot => slot.children.length > 0);
+
+                if (todasLlenas) {
+                    const respuestaUsuario = slots.map(slot => slot.children[0].dataset.value);
+                    const nivel = this.niveles[this.nivelActual];
+                    
+                    // Verificar si la respuesta actual coincide con alguna de las válidas
+                    const esCorrecta = nivel.solucionesValidas.some(solucion => 
+                        solucion.every((val, index) => val === respuestaUsuario[index])
+                    );
+
+                    if (esCorrecta) {
+                        this.mostrarExito();
+                    } else {
+                        this.mostrarError(slots);
+                    }
+                } else {
+                    // Limpiar mensajes si el usuario quita una pieza
+                    this.dom.feedback.textContent = '';
+                    this.dom.nextBtn.classList.remove('visible');
+                }
+            }
+
+            mostrarExito() {
+                this.dom.card.classList.add('success-pulse');
+                this.dom.feedback.textContent = '¡Excelente! Identidad aplicada correctamente.';
+                this.dom.feedback.className = 'feedback success';
+                this.dom.nextBtn.classList.add('visible');
+                
+                // Bloquear las piezas arrastradas para que no se muevan tras acertar
+                const slots = this.dom.puzzleArea.querySelectorAll('.slot');
+                slots.forEach(slot => {
+                    if(slot.children[0]) {
+                        slot.children[0].draggable = false;
+                        slot.children[0].style.cursor = 'default';
+                    }
+                });
+
+                setTimeout(() => this.dom.card.classList.remove('success-pulse'), 500);
+            }
+
+            mostrarError(slots) {
+                this.dom.card.classList.add('error-shake');
+                this.dom.feedback.textContent = 'Esa combinación no es correcta. Haz click en una pieza para devolverla.';
+                this.dom.feedback.className = 'feedback error';
+                
+                setTimeout(() => this.dom.card.classList.remove('error-shake'), 400);
+            }
+
+            siguienteNivel() {
+                this.nivelActual++;
+                if (this.nivelActual < this.niveles.length) {
+                    this.renderNivel();
+                } else {
+                    this.mostrarFinal();
+                }
+            }
+
+            mostrarFinal() {
+                this.dom.puzzleArea.innerHTML = '';
+                this.dom.optionsArea.innerHTML = '';
+                this.dom.nextBtn.style.display = 'none';
+                this.dom.progress.textContent = '¡Completado!';
+                this.dom.title.textContent = '¡Gran trabajo!';
+                this.dom.desc.textContent = 'Has asimilado cómo reconstruir las identidades principales y cómo utilizarlas para homogeneizar y factorizar ecuaciones trigonométricas.';
+                this.dom.feedback.textContent = '';
+            }
+        }
+
+        // Inicializar la app cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            new TrigApp(niveles);
+        });
+    </script>
+</body>
+</html>

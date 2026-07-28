@@ -1,0 +1,134 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "algebra-elemental",
+  "title": "Álgebra elemental",
+  "path": ["Matemáticas", "Álgebra"],
+  "meta": {
+    "domain": "mathematics",
+    "description": "Ecuaciones, factorización, propiedades y demostraciones."
+  },
+  "exercises": [
+    {
+      "id": "alg_deriv_ecuacion",
+      "path": ["Ecuaciones"],
+      "type": "derivation",
+      "prompt": "Justifica cada paso al resolver la ecuación:",
+      "conceptId": "ecuaciones_lineales",
+      "difficulty": 2,
+      "requires": ["alg_num_ecuacion"],
+      "goal": "$x = 4$",
+      "hint": "Primero elimina el término independiente, luego el coeficiente de $x$.",
+      "justifications": [
+        { "id": "partida", "content": "Ecuación de partida" },
+        { "id": "resta", "content": "Resto 3 a ambos lados" },
+        { "id": "divide", "content": "Divido por 2 ambos lados" }
+      ],
+      "rows": [
+        { "id": "r1", "statement": "$2x + 3 = 11$", "justificationId": "partida" },
+        { "id": "r2", "statement": "$2x = 8$", "justificationId": "resta" },
+        { "id": "r3", "statement": "$x = 4$", "justificationId": "divide" }
+      ],
+      "explanation": "Aislar la incógnita: primero se elimina el término independiente (restando 3) y luego el coeficiente (dividiendo por 2)."
+    },
+    {
+      "id": "alg_num_ecuacion",
+      "path": ["Ecuaciones"],
+      "type": "numeric",
+      "prompt": "Resuelve: $x + 5 = 12$. ¿Cuánto vale $x$?",
+      "conceptId": "ecuaciones_lineales",
+      "difficulty": 1,
+      "answer": 7,
+      "explanation": "Restando 5 a ambos lados: $x = 7$."
+    },
+    {
+      "id": "alg_puzzle_factor",
+      "path": ["Factorización"],
+      "type": "puzzle_drag",
+      "prompt": "Factoriza la diferencia de cuadrados:",
+      "conceptId": "factorizacion",
+      "difficulty": 2,
+      "template": "$x^2 - 9 =$ [[a]] [[b]]",
+      "tokens": ["$(x - 3)$", "$(x + 3)$", "$(x - 9)$", "$(x + 9)$"],
+      "solution": { "a": "$(x - 3)$", "b": "$(x + 3)$" },
+      "commutativeGroups": [["a", "b"]],
+      "explanation": "Diferencia de cuadrados: $a^2 - b^2 = (a - b)(a + b)$, con $a = x$ y $b = 3$."
+    },
+    {
+      "id": "alg_mc_distributiva",
+      "path": ["Propiedades"],
+      "type": "multiple_choice",
+      "prompt": "¿Qué propiedad justifica que $a(b + c) = ab + ac$?",
+      "conceptId": "propiedades",
+      "difficulty": 1,
+      "options": [
+        { "id": "a", "content": "Distributiva" },
+        { "id": "b", "content": "Asociativa" },
+        { "id": "c", "content": "Conmutativa" },
+        { "id": "d", "content": "Elemento neutro" }
+      ],
+      "correctOptionIds": ["a"],
+      "explanation": "La propiedad distributiva relaciona la multiplicación con la suma."
+    },
+    {
+      "id": "alg_deriv_binomio",
+      "path": ["Demostraciones"],
+      "type": "derivation",
+      "prompt": "Justifica cada paso al desarrollar el binomio al cuadrado:",
+      "conceptId": "productos_notables",
+      "difficulty": 3,
+      "requires": ["alg_mc_distributiva"],
+      "goal": "$(a + b)^2 = a^2 + 2ab + b^2$",
+      "justifications": [
+        { "id": "def", "content": "Definición de cuadrado" },
+        { "id": "dist", "content": "Propiedad distributiva" },
+        { "id": "suma", "content": "Sumar términos semejantes ($ab + ba = 2ab$)" }
+      ],
+      "rows": [
+        { "id": "r1", "statement": "$(a + b)^2 = (a + b)(a + b)$", "justificationId": "def" },
+        { "id": "r2", "statement": "$(a + b)(a + b) = a^2 + ab + ba + b^2$", "justificationId": "dist" },
+        { "id": "r3", "statement": "$a^2 + ab + ba + b^2 = a^2 + 2ab + b^2$", "justificationId": "suma" }
+      ],
+      "explanation": "El término central $2ab$ surge de sumar los dos productos cruzados $ab$ y $ba$."
+    },
+    {
+      "id": "alg_cloze_sqrt2",
+      "path": ["Demostraciones"],
+      "type": "cloze",
+      "prompt": "Completa la demostración por contradicción de que $\\sqrt{2}$ es irracional:",
+      "conceptId": "irracionalidad",
+      "difficulty": 4,
+      "blocks": [
+        { "kind": "text", "content": "Supongamos, por contradicción, que $\\sqrt{2}$ es racional. Entonces existe una fracción $\\sqrt{2} = \\dfrac{a}{b}$ con $a, b$ enteros y [[frac]]." },
+        { "kind": "text", "content": "Elevando al cuadrado ambos lados:" },
+        { "kind": "math", "content": "2 = \\frac{a^2}{b^2} \\quad\\Longrightarrow\\quad a^2 = 2b^2" },
+        { "kind": "text", "content": "Por tanto $a^2$ es par, de donde [[a_par]]. Escribamos $a = 2k$ y sustituyamos:" },
+        { "kind": "math", "content": "(2k)^2 = 2b^2 \\quad\\Longrightarrow\\quad 4k^2 = 2b^2 \\quad\\Longrightarrow\\quad b^2 = 2k^2" },
+        { "kind": "text", "content": "Entonces $b^2$ es par y, por el mismo argumento, $b$ es par. Pero si $a$ y $b$ son ambos pares, [[contradiccion]]." },
+        { "kind": "note", "content": "Esto contradice la hipótesis de que $\\dfrac{a}{b}$ estaba escrita en forma irreducible." }
+      ],
+      "tokens": [
+        "$\\gcd(a, b) = 1$",
+        "$a$ también es par",
+        "no son coprimos",
+        "$a > b$",
+        "$a$ es impar"
+      ],
+      "solution": {
+        "frac": "$\\gcd(a, b) = 1$",
+        "a_par": "$a$ también es par",
+        "contradiccion": "no son coprimos"
+      },
+      "explanation": "La contradicción surge de que $a$ y $b$ resultan ambos pares, cuando los habíamos supuesto coprimos ($\\gcd(a,b)=1$). Luego $\\sqrt{2}$ no puede ser racional."
+    },
+    {
+      "id": "alg_text_producto",
+      "path": ["Vocabulario"],
+      "type": "text_input",
+      "prompt": "¿Cómo se llama el resultado de una multiplicación?",
+      "conceptId": "vocabulario",
+      "difficulty": 1,
+      "answers": ["producto", "el producto"],
+      "explanation": "El resultado de una suma es la suma o total; el de una multiplicación es el producto."
+    }
+  ]
+}

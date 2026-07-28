@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio de identidades trigonométricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<style>
+:root{
+  --board:#15243a; --board-deep:#0e1a2b;
+  --chalk:#f4eee0; --chalk-dim:#a9bccf;
+  --paper:#eef1ec; --paper-line:rgba(21,36,58,0.07);
+  --ink:#182437; --ink-soft:#51617a;
+  --amber:#e3a324; --coral:#e2604b; --mint:#49b48c;
+  --radius:14px;
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{ background:var(--paper); color:var(--ink); font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+
+.board{ background:radial-gradient(ellipse at top left, var(--board) 0%, var(--board-deep) 70%); color:var(--chalk); padding:3rem 1.5rem 2.5rem; position:relative; overflow:hidden; }
+.board::after{ content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(244,238,224,0.05) 1px, transparent 1px); background-size:14px 14px; pointer-events:none; }
+.board-inner{ max-width:840px; margin:0 auto; position:relative; }
+.eyebrow{ font-family:var(--font-mono); letter-spacing:0.14em; text-transform:uppercase; font-size:0.72rem; color:var(--amber); margin:0 0 0.9rem; }
+.title{ font-family:var(--font-display); font-weight:600; font-size:clamp(1.8rem, 4.2vw, 2.7rem); line-height:1.15; margin:0 0 0.9rem; }
+.title em{ font-style:italic; font-weight:500; color:var(--chalk-dim); }
+.subtitle{ max-width:60ch; color:var(--chalk-dim); font-size:0.98rem; line-height:1.6; margin:0; }
+
+.stage{ max-width:840px; margin:0 auto 3rem; padding:0 1.5rem; position:relative; }
+
+.modes{ display:flex; gap:0.5rem; flex-wrap:wrap; margin:-1.35rem 0 1.1rem; position:relative; z-index:2; }
+.mode-btn{
+  font-family:var(--font-body); font-weight:600; font-size:0.85rem;
+  padding:0.7rem 1rem; border-radius:10px 10px 0 0; border:1px solid rgba(21,36,58,0.1);
+  border-bottom:none; background:#e4e8e2; color:var(--ink-soft); cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+}
+.mode-btn .m-num{ font-family:var(--font-mono); font-size:0.72rem; opacity:0.7; margin-right:0.35rem; }
+.mode-btn:hover{ color:var(--ink); }
+.mode-btn.active{ background:#fbfaf6; color:var(--ink); box-shadow:0 -2px 0 var(--amber) inset; }
+
+.card{
+  background:
+    linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg, var(--paper-line) 1px, transparent 1px) 0 0/28px 100%,
+    #fbfaf6;
+  border-radius:0 var(--radius) var(--radius) var(--radius);
+  box-shadow:0 18px 40px -18px rgba(15,26,43,0.35), 0 1px 0 rgba(15,26,43,0.06);
+  padding:2rem 1.75rem 1.85rem; border:1px solid rgba(21,36,58,0.08);
+}
+.tag{ display:inline-block; font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); background:rgba(21,36,58,0.06); padding:0.28rem 0.65rem; border-radius:99px; margin-bottom:0.9rem; }
+.card h2{ font-family:var(--font-display); font-weight:600; font-size:1.35rem; margin:0 0 0.4rem; }
+.card-sub{ color:var(--ink-soft); font-size:0.92rem; margin:0 0 1.4rem; line-height:1.55; max-width:56ch; }
+
+.controls{ display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:1rem; }
+.btn{ font-family:var(--font-body); font-weight:600; font-size:0.88rem; padding:0.65rem 1.05rem; border-radius:8px; border:1px solid transparent; cursor:pointer; transition:transform .1s ease, opacity .15s ease; }
+.btn:active{ transform:scale(0.97); }
+.btn-primary{ background:var(--ink); color:#fff; }
+.btn-primary:hover{ opacity:0.88; }
+.btn-ghost{ background:transparent; color:var(--ink-soft); border-color:rgba(21,36,58,0.2); }
+.btn-ghost:hover{ border-color:var(--ink-soft); color:var(--ink); }
+.btn:disabled{ opacity:0.35; cursor:not-allowed; }
+
+.feedback{ display:flex; align-items:center; gap:0.85rem; margin-top:1.2rem; padding-top:1.1rem; border-top:1px solid rgba(21,36,58,0.1); }
+.mark{ width:36px; height:36px; flex:0 0 auto; }
+.mark path{ fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100; stroke-dashoffset:100; }
+.mark.draw path{ transition:stroke-dashoffset .5s ease; stroke-dashoffset:0; }
+.mark.ok path{ stroke:var(--mint); }
+.mark.bad path{ stroke:var(--coral); }
+.feedback-text{ font-size:0.94rem; line-height:1.4; }
+.feedback-text strong{ display:block; font-family:var(--font-display); font-size:1.02rem; margin-bottom:0.1rem; }
+
+.progress-line{ font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-soft); margin-top:1rem; }
+
+/* ---- free recall ---- */
+.free-input{
+  width:100%; font-family:var(--font-mono); font-size:1.05rem; padding:0.85rem 1rem;
+  border-radius:9px; border:2px solid rgba(21,36,58,0.18); background:#fff; color:var(--ink);
+  transition:border-color .15s ease;
+}
+.free-input:focus{ outline:none; border-color:var(--amber); }
+.free-input.ok{ border-color:var(--mint); background:rgba(73,180,140,0.06); }
+.free-input.bad{ border-color:var(--coral); background:rgba(226,96,75,0.06); }
+.keypad{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.7rem; }
+.key{
+  font-family:var(--font-mono); font-size:0.86rem; border:1px solid rgba(21,36,58,0.18);
+  background:#fff; border-radius:7px; padding:0.4rem 0.65rem; cursor:pointer;
+  transition:transform .1s ease, border-color .15s ease;
+}
+.key:hover{ border-color:var(--amber); transform:translateY(-1px); }
+.hint-box{ margin-top:0.9rem; font-size:0.88rem; color:var(--ink-soft); background:rgba(21,36,58,0.045); border-radius:8px; padding:0.6rem 0.8rem; }
+.reveal-box{ margin-top:0.9rem; font-size:1.15rem; background:rgba(227,163,36,0.08); border:1px solid rgba(227,163,36,0.25); border-radius:9px; padding:0.9rem 1rem; }
+.reveal-box .r-label{ display:block; font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); margin-bottom:0.35rem; }
+
+/* ---- wheel ---- */
+.wheel-wrap{ display:flex; flex-direction:column; align-items:center; gap:1.3rem; }
+.wheel{ position:relative; width:min(320px, 80vw); height:min(320px, 80vw); }
+.wheel svg{ position:absolute; inset:0; width:100%; height:100%; }
+.wheel-point{
+  position:absolute; transform:translate(-50%,-50%);
+  width:60px; height:44px; border-radius:9px; border:2px dashed rgba(21,36,58,0.35);
+  background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; font-family:inherit; padding:0.15rem; line-height:1.1;
+  transition:border-color .15s ease, background .15s ease;
+}
+.wheel-point:hover{ border-color:var(--amber); }
+.wheel-point.filled{ border-style:solid; border-color:rgba(21,36,58,0.2); }
+.wheel-point.correct{ border-color:var(--mint); background:rgba(73,180,140,0.14); }
+.wheel-point.incorrect{ border-color:var(--coral); background:rgba(226,96,75,0.14); }
+.wheel-deg{ font-family:var(--font-mono); font-size:0.62rem; color:var(--ink-soft); }
+.wheel-val{ font-size:0.72rem; }
+.wheel-bank{ display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; max-width:520px; }
+.chip{ border:1px solid rgba(21,36,58,0.18); background:#fff; border-radius:8px; padding:0.5rem 0.75rem; font-size:0.92rem; cursor:pointer; font-family:inherit; transition:transform .12s ease, border-color .15s ease, box-shadow .15s ease; }
+.chip:hover{ transform:translateY(-2px); box-shadow:0 6px 14px -8px rgba(21,36,58,0.4); }
+.chip.selected{ border-color:var(--amber); box-shadow:0 0 0 3px rgba(227,163,36,0.22); }
+.chip.is-locked, .wheel.is-locked{ pointer-events:none; opacity:0.9; }
+
+/* ---- error hunt ---- */
+.err-line{ font-size:1.25rem; text-align:center; padding:1.6rem 1rem; background:rgba(21,36,58,0.035); border-radius:10px; margin-bottom:1rem; }
+.target-slot{
+  display:inline-flex; align-items:center; justify-content:center; min-width:2.4em; height:1.7em;
+  padding:0 0.4rem; border-radius:7px; border:2px solid rgba(21,36,58,0.28); background:#fff9ea;
+  cursor:pointer; font-family:inherit; vertical-align:middle; transition:border-color .15s ease;
+}
+.target-slot:hover{ border-color:var(--amber); }
+.target-slot.active{ border-color:var(--amber); box-shadow:0 0 0 3px rgba(227,163,36,0.2); }
+.target-slot.correct{ border-color:var(--mint); background:rgba(73,180,140,0.14); }
+.target-slot.incorrect{ border-color:var(--coral); background:rgba(226,96,75,0.14); }
+.err-options{ display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-bottom:0.6rem; }
+.err-hint{ text-align:center; color:var(--ink-soft); font-size:0.85rem; margin-bottom:0.4rem; }
+
+/* ---- leitner ---- */
+.leit-card{ text-align:center; padding:2rem 1rem; background:rgba(21,36,58,0.035); border-radius:10px; margin-bottom:1.1rem; }
+.leit-prompt{ font-family:var(--font-display); font-size:1.25rem; margin-bottom:0.9rem; }
+.leit-answer{ font-size:1.3rem; margin-top:1rem; }
+.leit-rate{ display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-top:0.4rem; }
+.leit-rate button{ font-family:var(--font-body); font-weight:600; font-size:0.85rem; padding:0.6rem 1rem; border-radius:8px; border:1px solid rgba(21,36,58,0.2); background:#fff; cursor:pointer; }
+.leit-rate button:hover{ border-color:var(--ink-soft); }
+.leit-rate .r-again{ color:var(--coral); border-color:rgba(226,96,75,0.35); }
+.leit-rate .r-good{ color:var(--amber); border-color:rgba(227,163,36,0.4); }
+.leit-rate .r-easy{ color:var(--mint); border-color:rgba(73,180,140,0.4); }
+.leit-boxes{ display:grid; grid-template-columns:repeat(3,1fr); gap:0.8rem; margin-top:1.2rem; }
+.leit-box{ border:1px dashed rgba(21,36,58,0.22); border-radius:9px; padding:0.7rem; min-height:70px; }
+.leit-box-label{ font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-soft); margin-bottom:0.5rem; display:block; }
+.leit-chip{ display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 3px 3px 0; background:var(--ink-soft); }
+.leit-box[data-box="1"] .leit-chip{ background:var(--coral); }
+.leit-box[data-box="2"] .leit-chip{ background:var(--amber); }
+.leit-box[data-box="3"] .leit-chip{ background:var(--mint); }
+.leit-summary{ text-align:center; }
+.leit-summary .big{ font-family:var(--font-mono); font-size:2.2rem; color:var(--amber); margin:0.6rem 0; }
+
+footer{ text-align:center; padding:1.5rem 1.5rem 3rem; color:var(--ink-soft); font-size:0.8rem; }
+:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+@media (max-width:560px){ .leit-boxes{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="board">
+  <div class="board-inner">
+    <p class="eyebrow">Laboratorio · identidades trigonométricas</p>
+    <h1 class="title">Cuatro formas de <em>no reconocer</em>,<br>sino recordar</h1>
+    <p class="subtitle">Cada modo ataca la memoria desde un ángulo distinto: generar la respuesta sin ayuda, codificarla en el espacio, detectar cuando algo está mal, y repasarla espaciada en el tiempo. Ninguno usa opción múltiple — reconocer una identidad no es lo mismo que poder producirla.</p>
+  </div>
+</header>
+
+<main class="stage">
+  <nav class="modes" id="modes">
+    <button type="button" class="mode-btn active" data-mode="free"><span class="m-num">1</span>Recuerdo libre</button>
+    <button type="button" class="mode-btn" data-mode="wheel"><span class="m-num">2</span>Círculo unitario</button>
+    <button type="button" class="mode-btn" data-mode="errors"><span class="m-num">3</span>Cazador de errores</button>
+    <button type="button" class="mode-btn" data-mode="leitner"><span class="m-num">4</span>Repaso espaciado</button>
+  </nav>
+
+  <!-- MODE 1: FREE RECALL -->
+  <section class="card" id="panel-free">
+    <span class="tag">Efecto de generación · sin banco de fichas</span>
+    <h2 id="freeTitle"></h2>
+    <p class="card-sub">Escribí la identidad completa de memoria. Usá el teclado si te falta algún símbolo — nadie te va a dar las piezas armadas esta vez.</p>
+    <input type="text" id="freeInput" class="free-input" placeholder="sin(x)^2 + cos(x)^2 = 1" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="keypad" id="keypad"></div>
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="freeCheck">Comprobar</button>
+      <button type="button" class="btn btn-ghost" id="freeHintBtn">Pista</button>
+      <button type="button" class="btn btn-ghost" id="freeSkip">No me acuerdo</button>
+      <button type="button" class="btn btn-primary" id="freeNext" hidden>Siguiente →</button>
+    </div>
+    <div class="hint-box" id="freeHintBox" hidden></div>
+    <div class="feedback" id="freeFeedback" hidden>
+      <svg class="mark" id="freeMark" viewBox="0 0 60 60" aria-hidden="true"></svg>
+      <div class="feedback-text" id="freeFeedbackText"></div>
+    </div>
+    <div class="reveal-box" id="freeReveal" hidden><span class="r-label">Forma correcta</span><span id="freeRevealContent"></span></div>
+    <p class="progress-line" id="freeProgress"></p>
+  </section>
+
+  <!-- MODE 2: UNIT CIRCLE -->
+  <section class="card" id="panel-wheel" hidden>
+    <span class="tag">Codificación dual · espacial + simbólica</span>
+    <h2>La rueda del círculo unitario</h2>
+    <p class="card-sub">Tocá una coordenada del banco y después el ángulo donde va. Memorizar esto de una vez alimenta casi todas las identidades: son los mismos valores, una y otra vez.</p>
+    <div class="wheel-wrap">
+      <div class="wheel" id="wheel">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(21,36,58,0.15)" stroke-width="1"></circle>
+          <line x1="8" y1="50" x2="92" y2="50" stroke="rgba(21,36,58,0.12)" stroke-width="1"></line>
+          <line x1="50" y1="8" x2="50" y2="92" stroke="rgba(21,36,58,0.12)" stroke-width="1"></line>
+        </svg>
+        <div id="wheelPoints"></div>
+      </div>
+      <div class="wheel-bank" id="wheelBank"></div>
+    </div>
+    <div class="controls" style="justify-content:center;">
+      <button type="button" class="btn btn-primary" id="wheelCheck">Comprobar la rueda</button>
+      <button type="button" class="btn btn-ghost" id="wheelReset">Reiniciar</button>
+    </div>
+    <div class="feedback" id="wheelFeedback" hidden>
+      <svg class="mark" id="wheelMark" viewBox="0 0 60 60" aria-hidden="true"></svg>
+      <div class="feedback-text" id="wheelFeedbackText"></div>
+    </div>
+  </section>
+
+  <!-- MODE 3: ERROR HUNT -->
+  <section class="card" id="panel-errors" hidden>
+    <span class="tag">Aprendizaje por discriminación</span>
+    <h2>Cazador de errores</h2>
+    <p class="card-sub">Esta identidad tiene algo mal. Tocá la parte que no cierra y elegí el reemplazo correcto — encontrar el error obliga a un procesamiento más profundo que simplemente reconocer la versión correcta.</p>
+    <div class="err-line" id="errLine"></div>
+    <div class="err-options" id="errOptions" hidden></div>
+    <p class="err-hint" id="errHint" hidden>Tocá de nuevo la parte marcada para cambiar tu elección.</p>
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="errCheck">Comprobar</button>
+      <button type="button" class="btn btn-ghost" id="errReset">Reiniciar</button>
+      <button type="button" class="btn btn-primary" id="errNext" hidden>Siguiente →</button>
+    </div>
+    <div class="feedback" id="errFeedback" hidden>
+      <svg class="mark" id="errMark" viewBox="0 0 60 60" aria-hidden="true"></svg>
+      <div class="feedback-text" id="errFeedbackText"></div>
+    </div>
+    <p class="progress-line" id="errProgress"></p>
+  </section>
+
+  <!-- MODE 4: LEITNER SPACED REVIEW -->
+  <section class="card" id="panel-leitner" hidden>
+    <span class="tag">Repetición espaciada · autoevaluación</span>
+    <h2>Repaso espaciado</h2>
+    <p class="card-sub">Recordá la identidad en tu cabeza antes de revelarla, después calificate con honestidad. Lo que marques "otra vez" vuelve a aparecer pronto; lo que ya sabés de memoria aparece cada vez menos — así funciona la consolidación real.</p>
+    <div id="leitnerBody"></div>
+  </section>
+</main>
+
+<footer>Demo autocontenida — todo el estado vive en memoria del navegador, nada se guarda ni se envía a ningún lado.</footer>
+
+<script>
+(function(){
+
+/* ================= shared helpers ================= */
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function katexHTML(latex){ try{ return katex.renderToString(latex, { throwOnError:false }); } catch(e){ return escapeHtml(latex); } }
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; }
+  return a;
+}
+var CHECK_PATH = '<path pathLength="100" d="M10,32 L24,45 L50,15"></path>';
+var CROSS_PATH = '<path pathLength="100" d="M14,14 L46,46 M46,14 L14,46"></path>';
+function playMark(markEl, ok){
+  markEl.className = 'mark ' + (ok?'ok':'bad');
+  markEl.innerHTML = ok ? CHECK_PATH : CROSS_PATH;
+  void markEl.offsetWidth;
+  requestAnimationFrame(function(){ markEl.classList.add('draw'); });
+}
+
+/* ================= mode switcher ================= */
+var panels = { free:document.getElementById('panel-free'), wheel:document.getElementById('panel-wheel'), errors:document.getElementById('panel-errors'), leitner:document.getElementById('panel-leitner') };
+document.getElementById('modes').addEventListener('click', function(e){
+  var btn = e.target.closest('[data-mode]');
+  if(!btn) return;
+  document.querySelectorAll('.mode-btn').forEach(function(b){ b.classList.toggle('active', b===btn); });
+  Object.keys(panels).forEach(function(k){ panels[k].hidden = (k!==btn.dataset.mode); });
+});
+
+/* ================================================================
+   MODE 1 — FREE RECALL (generation effect)
+   ================================================================ */
+var FREE_EX = [
+  { prompt:'Identidad pitagórica fundamental', accepted:['sin(x)^2+cos(x)^2=1','cos(x)^2+sin(x)^2=1'], canonical:'\\sin^2(x)+\\cos^2(x)=1', hint:'Empieza con sin(x)^2 + ...' },
+  { prompt:'Identidad pitagórica de la tangente', accepted:['1+tan(x)^2=sec(x)^2'], canonical:'1+\\tan^2(x)=\\sec^2(x)', hint:'Empieza con 1 + tan(x)^2 = ...' },
+  { prompt:'Ángulo doble del seno', accepted:['sin(2x)=2sin(x)cos(x)','sin(2x)=2cos(x)sin(x)'], canonical:'\\sin(2x)=2\\sin(x)\\cos(x)', hint:'sin(2x) = 2 · sin(x) · ...' },
+  { prompt:'Ángulo doble del coseno (forma cos²−sin²)', accepted:['cos(2x)=cos(x)^2-sin(x)^2'], canonical:'\\cos(2x)=\\cos^2(x)-\\sin^2(x)', hint:'cos(2x) = cos(x)^2 − ...' },
+  { prompt:'Seno de la suma de ángulos', accepted:['sin(a+b)=sin(a)cos(b)+cos(a)sin(b)','sin(a+b)=cos(b)sin(a)+sin(b)cos(a)'], canonical:'\\sin(a+b)=\\sin(a)\\cos(b)+\\cos(a)\\sin(b)', hint:'sin(a+b) = sin(a)cos(b) + ...' },
+  { prompt:'Coseno de la resta de ángulos', accepted:['cos(a-b)=cos(a)cos(b)+sin(a)sin(b)'], canonical:'\\cos(a-b)=\\cos(a)\\cos(b)+\\sin(a)\\sin(b)', hint:'cos(a−b) = cos(a)cos(b) + ...' }
+];
+var KEYS = ['sin(',')','cos(','tan(','sec(','^2','x','a','b','π','=','+','-','/'];
+
+var free = { idx:0, correct:0, attempted:0 };
+var freeEls = {
+  title:document.getElementById('freeTitle'), input:document.getElementById('freeInput'),
+  check:document.getElementById('freeCheck'), hintBtn:document.getElementById('freeHintBtn'),
+  skip:document.getElementById('freeSkip'), next:document.getElementById('freeNext'),
+  hintBox:document.getElementById('freeHintBox'), feedback:document.getElementById('freeFeedback'),
+  mark:document.getElementById('freeMark'), feedbackText:document.getElementById('freeFeedbackText'),
+  reveal:document.getElementById('freeReveal'), revealContent:document.getElementById('freeRevealContent'),
+  progress:document.getElementById('freeProgress')
+};
+function normalizeMath(s){
+  return String(s).toLowerCase().replace(/\s+/g,'').replace(/\*\*/g,'^')
+    .replace(/[×·*]/g,'').replace(/²/g,'^2').replace(/³/g,'^3').replace(/−/g,'-').replace(/π/g,'pi');
+}
+function buildKeypad(){
+  document.getElementById('keypad').innerHTML = KEYS.map(function(k){
+    return '<button type="button" class="key" data-key="'+encodeURIComponent(k)+'">'+escapeHtml(k)+'</button>';
+  }).join('');
+}
+document.getElementById('keypad').addEventListener('click', function(e){
+  var t = e.target.closest('[data-key]'); if(!t || freeEls.input.disabled) return;
+  var key = decodeURIComponent(t.dataset.key);
+  var input = freeEls.input;
+  var start = input.selectionStart, end = input.selectionEnd;
+  var val = input.value;
+  input.value = val.slice(0,start) + key + val.slice(end);
+  var pos = start + key.length;
+  input.focus();
+  input.setSelectionRange(pos,pos);
+});
+function freeRenderCurrent(){
+  var it = FREE_EX[free.idx];
+  freeEls.title.textContent = it.prompt;
+  freeEls.input.value = '';
+  freeEls.input.disabled = false;
+  freeEls.input.className = 'free-input';
+  freeEls.feedback.hidden = true;
+  freeEls.reveal.hidden = true;
+  freeEls.hintBox.hidden = true;
+  freeEls.next.hidden = true;
+  freeEls.check.hidden = false;
+  freeEls.hintBtn.hidden = false;
+  freeEls.skip.hidden = false;
+  freeEls.progress.textContent = (free.idx+1)+' / '+FREE_EX.length+'  ·  aciertos '+free.correct+'/'+free.attempted;
+  freeEls.input.focus();
+}
+function freeShowResult(ok){
+  var it = FREE_EX[free.idx];
+  free.attempted++;
+  if(ok) free.correct++;
+  freeEls.input.disabled = true;
+  freeEls.input.className = 'free-input ' + (ok?'ok':'bad');
+  freeEls.check.hidden = true;
+  freeEls.hintBtn.hidden = true;
+  freeEls.skip.hidden = true;
+  freeEls.next.hidden = false;
+  freeEls.feedback.hidden = false;
+  playMark(freeEls.mark, ok);
+  freeEls.feedbackText.innerHTML = '<strong>'+(ok?'Correcto':'No coincide')+'</strong>'+(ok?'La generaste vos: eso vale más que reconocerla.':'Comparala con la forma correcta.');
+  freeEls.reveal.hidden = false;
+  freeEls.revealContent.innerHTML = katexHTML(it.canonical);
+  freeEls.progress.textContent = (free.idx+1)+' / '+FREE_EX.length+'  ·  aciertos '+free.correct+'/'+free.attempted;
+}
+freeEls.check.addEventListener('click', function(){
+  var it = FREE_EX[free.idx];
+  var norm = normalizeMath(freeEls.input.value);
+  var ok = it.accepted.some(function(a){ return normalizeMath(a)===norm; });
+  freeShowResult(ok);
+});
+freeEls.skip.addEventListener('click', function(){ freeShowResult(false); });
+freeEls.hintBtn.addEventListener('click', function(){
+  var it = FREE_EX[free.idx];
+  freeEls.hintBox.hidden = false;
+  freeEls.hintBox.textContent = it.hint;
+});
+freeEls.next.addEventListener('click', function(){
+  free.idx = (free.idx+1) % FREE_EX.length;
+  freeRenderCurrent();
+});
+buildKeypad();
+freeRenderCurrent();
+
+/* ================================================================
+   MODE 2 — UNIT CIRCLE WHEEL (dual coding, spatial memory)
+   ================================================================ */
+var WHEEL_POINTS = [
+  {deg:0,  correct:'(1,\\ 0)'},
+  {deg:30, correct:'(\\tfrac{\\sqrt3}{2},\\ \\tfrac12)'},
+  {deg:45, correct:'(\\tfrac{\\sqrt2}{2},\\ \\tfrac{\\sqrt2}{2})'},
+  {deg:60, correct:'(\\tfrac12,\\ \\tfrac{\\sqrt3}{2})'},
+  {deg:90, correct:'(0,\\ 1)'},
+  {deg:120,correct:'(-\\tfrac12,\\ \\tfrac{\\sqrt3}{2})'},
+  {deg:135,correct:'(-\\tfrac{\\sqrt2}{2},\\ \\tfrac{\\sqrt2}{2})'},
+  {deg:150,correct:'(-\\tfrac{\\sqrt3}{2},\\ \\tfrac12)'},
+  {deg:180,correct:'(-1,\\ 0)'}
+];
+var WHEEL_DISTRACTORS = ['(\\tfrac{\\sqrt2}{2},\\ -\\tfrac{\\sqrt2}{2})','(\\tfrac{\\sqrt3}{2},\\ \\tfrac{\\sqrt3}{2})'];
+
+var wheel = { assign:{}, selected:null, checked:false, bankOrder:[] };
+var wheelEls = {
+  points:document.getElementById('wheelPoints'), bank:document.getElementById('wheelBank'),
+  check:document.getElementById('wheelCheck'), reset:document.getElementById('wheelReset'),
+  feedback:document.getElementById('wheelFeedback'), mark:document.getElementById('wheelMark'),
+  feedbackText:document.getElementById('wheelFeedbackText'), wheelDiv:document.getElementById('wheel')
+};
+function buildWheelPoints(){
+  var html='';
+  WHEEL_POINTS.forEach(function(p,i){
+    var rad = p.deg*Math.PI/180;
+    var x = 50 + 42*Math.cos(rad);
+    var y = 50 - 42*Math.sin(rad);
+    html += '<button type="button" class="wheel-point" data-role="wheel-point" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%;"><span class="wheel-deg">'+p.deg+'°</span><span class="wheel-val" id="wv'+i+'"></span></button>';
+  });
+  wheelEls.points.innerHTML = html;
+}
+function renderWheel(){
+  var placed = {};
+  Object.keys(wheel.assign).forEach(function(k){ placed[wheel.assign[k]] = true; });
+  var bankHtml = '';
+  wheel.bankOrder.forEach(function(val){
+    if(placed[val]) return;
+    var sel = (wheel.selected===val) ? 'selected' : '';
+    bankHtml += '<button type="button" class="chip '+sel+'" data-role="wheel-chip" data-val="'+encodeURIComponent(val)+'">'+katexHTML(val)+'</button>';
+  });
+  wheelEls.bank.innerHTML = bankHtml;
+
+  WHEEL_POINTS.forEach(function(p,i){
+    var btn = wheelEls.points.querySelector('.wheel-point[data-i="'+i+'"]');
+    var span = document.getElementById('wv'+i);
+    var val = wheel.assign[i];
+    span.innerHTML = val ? katexHTML(val) : '';
+    btn.classList.toggle('filled', !!val);
+  });
+}
+wheelEls.points.addEventListener('click', function(e){
+  if(wheel.checked) return;
+  var t = e.target.closest('[data-role="wheel-point"]'); if(!t) return;
+  var i = parseInt(t.dataset.i,10);
+  if(wheel.assign[i]){ delete wheel.assign[i]; }
+  else if(wheel.selected){ wheel.assign[i] = wheel.selected; wheel.selected = null; }
+  renderWheel();
+});
+wheelEls.bank.addEventListener('click', function(e){
+  if(wheel.checked) return;
+  var t = e.target.closest('[data-role="wheel-chip"]'); if(!t) return;
+  var val = decodeURIComponent(t.dataset.val);
+  wheel.selected = (wheel.selected===val) ? null : val;
+  renderWheel();
+});
+function wheelBuildAll(){
+  wheel.assign = {}; wheel.selected = null; wheel.checked = false;
+  wheel.bankOrder = shuffle(WHEEL_POINTS.map(function(p){ return p.correct; }).concat(WHEEL_DISTRACTORS));
+  wheelEls.feedback.hidden = true;
+  wheelEls.check.hidden = false;
+  wheelEls.wheelDiv.classList.remove('is-locked');
+  wheelEls.bank.classList.remove('is-locked');
+  buildWheelPoints();
+  renderWheel();
+}
+wheelEls.check.addEventListener('click', function(){
+  var filled = Object.keys(wheel.assign).length;
+  if(filled < WHEEL_POINTS.length){
+    wheelEls.feedback.hidden = false;
+    wheelEls.mark.className = 'mark'; wheelEls.mark.innerHTML='';
+    wheelEls.feedbackText.innerHTML = '<strong>Faltan puntos</strong>Todavía quedan ángulos sin coordenada.';
+    return;
+  }
+  var allOk = true;
+  WHEEL_POINTS.forEach(function(p,i){
+    var btn = wheelEls.points.querySelector('.wheel-point[data-i="'+i+'"]');
+    var ok = wheel.assign[i] === p.correct;
+    if(!ok) allOk = false;
+    btn.classList.add(ok?'correct':'incorrect');
+  });
+  wheel.checked = true;
+  wheelEls.wheelDiv.classList.add('is-locked');
+  wheelEls.bank.classList.add('is-locked');
+  wheelEls.check.hidden = true;
+  wheelEls.feedback.hidden = false;
+  playMark(wheelEls.mark, allOk);
+  wheelEls.feedbackText.innerHTML = allOk
+    ? '<strong>Rueda completa</strong>Los nueve puntos están bien ubicados.'
+    : '<strong>Casi</strong>Los puntos en rojo no coinciden — fijate el signo o el orden del par.';
+});
+wheelEls.reset.addEventListener('click', wheelBuildAll);
+wheelBuildAll();
+
+/* ================================================================
+   MODE 3 — ERROR HUNT (discrimination / errorful learning)
+   ================================================================ */
+var ERR_EX = [
+  { template:['\\sin^2(x) + \\cos^2(x) = ', {target:true}], wrong:'0', correct:'1', options:['0','1','2','-1'],
+    explanation:'La identidad pitagórica siempre da 1, no 0. Probalo en x=0: sin²(0)+cos²(0) = 0+1 = 1.' },
+  { template:['1 + \\tan^2(x) = ', {target:true}], wrong:'\\sin^2(x)', correct:'\\sec^2(x)', options:['\\sin^2(x)','\\sec^2(x)','\\cos^2(x)','\\csc^2(x)'],
+    explanation:'Dividiendo sin²(x)+cos²(x)=1 por cos²(x) se llega a sec²(x), no a sin²(x).' },
+  { template:['\\sin(2x) = 2\\,\\sin(x)\\,', {target:true}], wrong:'\\sin(x)', correct:'\\cos(x)', options:['\\sin(x)','\\cos(x)','\\tan(x)','\\sec(x)'],
+    explanation:'sin(2x) = 2 sin(x)cos(x). Con sin(x) dos veces se obtendría 2sin²(x), que ni siquiera es la fórmula del ángulo doble.' },
+  { template:['\\cos(2x) = \\cos^2(x) \\ ', {target:true}, '\\ \\sin^2(x)'], wrong:'+', correct:'-', options:['+','-'],
+    explanation:'cos(2x) = cos²(x) − sin²(x). Con + siempre daría 1 (por la identidad pitagórica), sin depender de x — no puede ser.' },
+  { template:['\\sin(a+b) = \\sin(a)\\cos(b) \\ ', {target:true}, '\\ \\cos(a)\\sin(b)'], wrong:'-', correct:'+', options:['+','-'],
+    explanation:'La fórmula del seno de la suma lleva un +. El − corresponde a sin(a−b).' }
+];
+var err = { idx:0, current:null, active:false, locked:false, correct:0, attempted:0 };
+var errEls = {
+  line:document.getElementById('errLine'), options:document.getElementById('errOptions'),
+  hint:document.getElementById('errHint'),
+  check:document.getElementById('errCheck'), reset:document.getElementById('errReset'), next:document.getElementById('errNext'),
+  feedback:document.getElementById('errFeedback'), mark:document.getElementById('errMark'),
+  feedbackText:document.getElementById('errFeedbackText'), progress:document.getElementById('errProgress')
+};
+function errRenderLine(){
+  var ex = ERR_EX[err.idx];
+  var html = '';
+  ex.template.forEach(function(seg){
+    if(typeof seg === 'string'){ html += katexHTML(seg); }
+    else {
+      var cls = 'target-slot' + (err.active?' active':'') + (err.locked ? (err.current===ex.correct?' correct':' incorrect') : '');
+      html += '<button type="button" class="'+cls+'" data-role="err-target">'+katexHTML(err.current)+'</button>';
+    }
+  });
+  errEls.line.innerHTML = html;
+
+  if(err.active && !err.locked){
+    errEls.options.hidden = false;
+    errEls.hint.hidden = false;
+    errEls.options.innerHTML = ex.options.map(function(o){
+      return '<button type="button" class="chip" data-role="err-option" data-val="'+encodeURIComponent(o)+'">'+katexHTML(o)+'</button>';
+    }).join('');
+  } else {
+    errEls.options.hidden = true;
+    errEls.hint.hidden = true;
+  }
+}
+function errBuildCurrent(){
+  var ex = ERR_EX[err.idx];
+  err.current = ex.wrong;
+  err.active = false;
+  err.locked = false;
+  errEls.feedback.hidden = true;
+  errEls.check.hidden = false;
+  errEls.next.hidden = true;
+  errEls.progress.textContent = (err.idx+1)+' / '+ERR_EX.length+'  ·  aciertos '+err.correct+'/'+err.attempted;
+  errRenderLine();
+}
+errEls.line.addEventListener('click', function(e){
+  if(err.locked) return;
+  var t = e.target.closest('[data-role="err-target"]'); if(!t) return;
+  err.active = !err.active;
+  errRenderLine();
+});
+errEls.options.addEventListener('click', function(e){
+  if(err.locked) return;
+  var t = e.target.closest('[data-role="err-option"]'); if(!t) return;
+  err.current = decodeURIComponent(t.dataset.val);
+  err.active = false;
+  errRenderLine();
+});
+errEls.check.addEventListener('click', function(){
+  var ex = ERR_EX[err.idx];
+  var ok = err.current === ex.correct;
+  err.locked = true;
+  err.active = false;
+  err.attempted++;
+  if(ok) err.correct++;
+  errRenderLine();
+  errEls.check.hidden = true;
+  errEls.next.hidden = false;
+  errEls.feedback.hidden = false;
+  playMark(errEls.mark, ok);
+  errEls.feedbackText.innerHTML = '<strong>'+(ok?'Encontrado':'Todavía no')+'</strong>'+ex.explanation;
+  errEls.progress.textContent = (err.idx+1)+' / '+ERR_EX.length+'  ·  aciertos '+err.correct+'/'+err.attempted;
+});
+errEls.reset.addEventListener('click', errBuildCurrent);
+errEls.next.addEventListener('click', function(){
+  err.idx = (err.idx+1) % ERR_EX.length;
+  errBuildCurrent();
+});
+errBuildCurrent();
+
+/* ================================================================
+   MODE 4 — LEITNER SPACED REVIEW (spaced repetition + metacognition)
+   ================================================================ */
+var LEITNER_SOURCE = [
+  { prompt:'Identidad pitagórica fundamental', answer:'\\sin^2(x)+\\cos^2(x)=1' },
+  { prompt:'Identidad pitagórica de la tangente', answer:'1+\\tan^2(x)=\\sec^2(x)' },
+  { prompt:'Identidad pitagórica de la cotangente', answer:'1+\\cot^2(x)=\\csc^2(x)' },
+  { prompt:'Ángulo doble del seno', answer:'\\sin(2x)=2\\sin(x)\\cos(x)' },
+  { prompt:'Ángulo doble del coseno', answer:'\\cos(2x)=\\cos^2(x)-\\sin^2(x)' },
+  { prompt:'Seno de la suma', answer:'\\sin(a+b)=\\sin(a)\\cos(b)+\\cos(a)\\sin(b)' },
+  { prompt:'Coseno de la resta', answer:'\\cos(a-b)=\\cos(a)\\cos(b)+\\sin(a)\\sin(b)' },
+  { prompt:'Valor de sin(30°)', answer:'\\sin(30^\\circ)=\\tfrac12' },
+  { prompt:'Valor de cos(45°)', answer:'\\cos(45^\\circ)=\\tfrac{\\sqrt2}{2}' },
+  { prompt:'Valor de tan(60°)', answer:'\\tan(60^\\circ)=\\sqrt3' }
+];
+var MAX_REVIEWS = 14;
+var leit = { items:null, reviews:0, currentId:null, showingAnswer:false, done:false };
+
+function leitInit(){
+  leit.items = LEITNER_SOURCE.map(function(it,i){ return { id:i, prompt:it.prompt, answer:it.answer, box:1 }; });
+  leit.reviews = 0;
+  leit.done = false;
+  leitPickNext();
+  leitRender();
+}
+function leitPickNext(){
+  var weighted = [];
+  leit.items.forEach(function(it){
+    var w = it.box===1 ? 3 : (it.box===2 ? 2 : 1);
+    for(var i=0;i<w;i++){ weighted.push(it.id); }
+  });
+  var candidates = weighted.filter(function(id){ return id !== leit.currentId; });
+  if(candidates.length===0) candidates = weighted;
+  leit.currentId = candidates[Math.floor(Math.random()*candidates.length)];
+  leit.showingAnswer = false;
+}
+function leitItem(){ return leit.items.filter(function(it){ return it.id===leit.currentId; })[0]; }
+function leitBoxesHTML(){
+  var cols = [1,2,3].map(function(b){
+    var chips = leit.items.filter(function(it){ return it.box===b; }).map(function(){ return '<span class="leit-chip"></span>'; }).join('');
+    var label = b===1 ? 'Caja 1 · repasar pronto' : (b===2 ? 'Caja 2 · en camino' : 'Caja 3 · consolidado');
+    return '<div class="leit-box" data-box="'+b+'"><span class="leit-box-label">'+label+'</span>'+chips+'</div>';
+  }).join('');
+  return '<div class="leit-boxes">'+cols+'</div>';
+}
+function leitRender(){
+  var body = document.getElementById('leitnerBody');
+  if(leit.done){
+    var byBox = {1:0,2:0,3:0};
+    leit.items.forEach(function(it){ byBox[it.box]++; });
+    body.innerHTML =
+      '<div class="leit-summary">'+
+        '<p class="progress-line">Sesión terminada — '+leit.reviews+' repasos</p>'+
+        '<div class="big">'+byBox[3]+' / '+leit.items.length+'</div>'+
+        '<p class="card-sub" style="margin:0 auto;">identidades ya en la caja 3 (consolidadas por ahora)</p>'+
+        leitBoxesHTML()+
+        '<div class="controls" style="justify-content:center;"><button type="button" class="btn btn-primary" id="leitRestart">Empezar otra sesión</button></div>'+
+      '</div>';
+    document.getElementById('leitRestart').addEventListener('click', leitInit);
+    return;
+  }
+  var it = leitItem();
+  var html = '<div class="leit-card">';
+  html += '<div class="leit-prompt">'+escapeHtml(it.prompt)+'</div>';
+  if(leit.showingAnswer){
+    html += '<div class="leit-answer">'+katexHTML(it.answer)+'</div>';
+    html += '<div class="leit-rate">'+
+      '<button type="button" class="r-again" data-rate="again">Otra vez</button>'+
+      '<button type="button" class="r-good" data-rate="good">Bien</button>'+
+      '<button type="button" class="r-easy" data-rate="easy">Fácil</button>'+
+      '</div>';
+  } else {
+    html += '<p class="card-sub" style="margin:0 auto 0.9rem;">Recordala en tu cabeza antes de tocar revelar.</p>';
+    html += '<div class="controls" style="justify-content:center;"><button type="button" class="btn btn-primary" data-role="leit-reveal">Mostrar respuesta</button></div>';
+  }
+  html += '</div>';
+  html += '<p class="progress-line">Repaso '+(leit.reviews+1)+' de '+MAX_REVIEWS+'</p>';
+  html += leitBoxesHTML();
+  body.innerHTML = html;
+}
+document.getElementById('leitnerBody').addEventListener('click', function(e){
+  var reveal = e.target.closest('[data-role="leit-reveal"]');
+  if(reveal){ leit.showingAnswer = true; leitRender(); return; }
+  var rateBtn = e.target.closest('[data-rate]');
+  if(rateBtn){
+    var it = leitItem();
+    var rate = rateBtn.dataset.rate;
+    if(rate==='again'){ it.box = 1; }
+    else if(rate==='good'){ it.box = Math.min(3, it.box+1); }
+    else if(rate==='easy'){ it.box = 3; }
+    leit.reviews++;
+    if(leit.reviews >= MAX_REVIEWS){ leit.done = true; }
+    else { leitPickNext(); }
+    leitRender();
+  }
+});
+leitInit();
+
+})();
+</script>
+</body>
+</html>

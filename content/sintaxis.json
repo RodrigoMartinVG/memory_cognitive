@@ -1,0 +1,764 @@
+{
+  "schema": "oda-puzzle/0.1",
+  "id": "sintaxis",
+  "title": "Análisis sintáctico",
+  "path": [
+    "Lengua",
+    "Análisis sintáctico"
+  ],
+  "meta": {
+    "domain": "language",
+    "description": "Análisis sintáctico por constituyentes al estilo escolar: funciones (sujeto, predicado) en corchetes arriba y funciones internas (núcleo, atributo, complementos) subrayadas abajo, con teoría."
+  },
+  "theory": [
+    {
+      "id": "t_oracion",
+      "title": "La oración: sujeto y predicado",
+      "body": [
+        {
+          "kind": "text",
+          "content": "Toda oración se divide en dos funciones básicas: el **sujeto** (de quién se dice algo) y el **predicado** (lo que se dice del sujeto). El núcleo del sujeto suele ser un sustantivo; el del predicado, un verbo."
+        },
+        {
+          "kind": "text",
+          "content": "El **sujeto** puede estar **tácito** (no aparece, se sobreentiende por el verbo): en *«Corro todos los días»* el sujeto es *«yo»*."
+        }
+      ]
+    },
+    {
+      "id": "t_sintagmas",
+      "title": "Sintagmas y sus núcleos",
+      "body": [
+        {
+          "kind": "text",
+          "content": "Un **sintagma** es un grupo de palabras que funciona como una unidad en torno a un **núcleo**:"
+        },
+        {
+          "kind": "text",
+          "content": "• **SN** (sintagma nominal): núcleo sustantivo → *el gato*.\n• **SV** (sintagma verbal): núcleo verbo → *duerme mucho*.\n• **SP** (sintagma preposicional): preposición + SN → *a la oficina*.\n• **SAdj** (adjetival): núcleo adjetivo → *muy alto*."
+        }
+      ]
+    },
+    {
+      "id": "t_funciones",
+      "title": "Funciones dentro del predicado",
+      "body": [
+        {
+          "kind": "text",
+          "content": "El **núcleo verbal** es el verbo. A su alrededor aparecen **complementos**:"
+        },
+        {
+          "kind": "text",
+          "content": "• **Atributo**: con verbos copulativos (ser, estar, parecer) → *está **enferma***.\n• **CD** (complemento directo): *come **una manzana***.\n• **CI** (complemento indirecto): *da un regalo **a su madre***.\n• **CC** (complemento circunstancial): de **lugar**, **tiempo**, **modo**, **negación**… → *juega **en el parque***."
+        }
+      ]
+    },
+    {
+      "id": "t_analisis",
+      "title": "Cómo analizar una oración",
+      "body": [
+        {
+          "kind": "text",
+          "content": "1. Localiza el **verbo** (núcleo del predicado). 2. Pregunta *¿quién?* para hallar el **sujeto**. 3. Lo demás es **predicado**: identifica sus complementos. 4. Dentro de cada sintagma, marca el **núcleo** y sus modificadores."
+        },
+        {
+          "kind": "text",
+          "content": "En el diagrama: los **corchetes de arriba** marcan las funciones grandes (sujeto, predicado) y los **subrayados de abajo** las funciones internas (núcleo, atributo, complementos)."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "sin_gato",
+      "path": [
+        "Básico"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza la oración: marca el sujeto, el predicado y sus núcleos.",
+      "tokens": [
+        "El",
+        "gato",
+        "duerme"
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto",
+          "side": "above",
+          "color": "orange"
+        },
+        {
+          "id": "p",
+          "from": 2,
+          "to": 2,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det",
+          "side": "below",
+          "color": "pink"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo",
+          "side": "below",
+          "color": "green"
+        },
+        {
+          "id": "nv",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        }
+      ],
+      "difficulty": 1,
+      "theoryRefs": [
+        "t_oracion",
+        "t_analisis"
+      ],
+      "explanation": "Sujeto «El gato» (Det + Núcleo) y predicado «duerme» (núcleo verbal)."
+    },
+    {
+      "id": "sin_enferma",
+      "path": [
+        "Básico"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza esta oración copulativa (verbo «estar» + atributo):",
+      "tokens": [
+        "Mi",
+        "hija",
+        "está",
+        "enferma"
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "Atributo",
+          "content": "Atributo"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto",
+          "side": "above",
+          "color": "orange"
+        },
+        {
+          "id": "p",
+          "from": 2,
+          "to": 3,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det",
+          "side": "below",
+          "color": "pink"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo",
+          "side": "below",
+          "color": "green"
+        },
+        {
+          "id": "nv",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "atr",
+          "from": 3,
+          "to": 3,
+          "labelId": "Atributo",
+          "side": "below",
+          "color": "teal"
+        }
+      ],
+      "difficulty": 2,
+      "requires": [
+        "sin_gato"
+      ],
+      "theoryRefs": [
+        "t_funciones"
+      ],
+      "explanation": "«está» es núcleo verbal copulativo y «enferma» su atributo."
+    },
+    {
+      "id": "sin_manzana",
+      "path": [
+        "Intermedio"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza la oración: identifica el complemento directo.",
+      "tokens": [
+        "El",
+        "niño",
+        "come",
+        "una",
+        "manzana"
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "CD",
+          "content": "CD"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto",
+          "side": "above",
+          "color": "orange"
+        },
+        {
+          "id": "p",
+          "from": 2,
+          "to": 4,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det",
+          "side": "below",
+          "color": "pink"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo",
+          "side": "below",
+          "color": "green"
+        },
+        {
+          "id": "nv",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "cd",
+          "from": 3,
+          "to": 4,
+          "labelId": "CD",
+          "side": "below",
+          "color": "grape"
+        }
+      ],
+      "difficulty": 2,
+      "requires": [
+        "sin_enferma"
+      ],
+      "theoryRefs": [
+        "t_funciones"
+      ],
+      "explanation": "«una manzana» es el CD (responde a ¿qué come?)."
+    },
+    {
+      "id": "sin_parque",
+      "path": [
+        "Intermedio"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza la oración: marca el complemento circunstancial de lugar.",
+      "tokens": [
+        "Los",
+        "niños",
+        "juegan",
+        "en",
+        "el",
+        "parque"
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "CClugar",
+          "content": "CC lugar"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto",
+          "side": "above",
+          "color": "orange"
+        },
+        {
+          "id": "p",
+          "from": 2,
+          "to": 5,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det",
+          "side": "below",
+          "color": "pink"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo",
+          "side": "below",
+          "color": "green"
+        },
+        {
+          "id": "nv",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "cc",
+          "from": 3,
+          "to": 5,
+          "labelId": "CClugar",
+          "side": "below",
+          "color": "lime"
+        }
+      ],
+      "difficulty": 3,
+      "requires": [
+        "sin_manzana"
+      ],
+      "theoryRefs": [
+        "t_funciones"
+      ],
+      "explanation": "«en el parque» es CC de lugar (¿dónde juegan?)."
+    },
+    {
+      "id": "sin_oficina",
+      "path": [
+        "Intermedio"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza esta oración de sujeto tácito («yo»): negación, núcleo verbal y lugar.",
+      "tokens": [
+        "No",
+        "podré",
+        "ir",
+        "a",
+        "la",
+        "oficina"
+      ],
+      "labels": [
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "CCneg",
+          "content": "CC neg."
+        },
+        {
+          "id": "CClugar",
+          "content": "CC lugar"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "p",
+          "from": 0,
+          "to": 5,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "neg",
+          "from": 0,
+          "to": 0,
+          "labelId": "CCneg",
+          "side": "below",
+          "color": "lime"
+        },
+        {
+          "id": "nv",
+          "from": 1,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "cc",
+          "from": 3,
+          "to": 5,
+          "labelId": "CClugar",
+          "side": "below",
+          "color": "lime"
+        }
+      ],
+      "difficulty": 3,
+      "requires": [
+        "sin_parque"
+      ],
+      "theoryRefs": [
+        "t_oracion",
+        "t_funciones"
+      ],
+      "explanation": "Sujeto tácito «yo». «No» es CC de negación, «podré ir» núcleo verbal y «a la oficina» CC de lugar."
+    },
+    {
+      "id": "sin_compuesta",
+      "path": [
+        "Avanzado"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Analiza la oración compuesta completa (dos cláusulas):",
+      "tokens": [
+        "Mi",
+        "hija",
+        "está",
+        "enferma",
+        ":",
+        "no",
+        "podré",
+        "ir",
+        "a",
+        "la",
+        "oficina",
+        "."
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "Atributo",
+          "content": "Atributo"
+        },
+        {
+          "id": "CCneg",
+          "content": "CC neg."
+        },
+        {
+          "id": "CClugar",
+          "content": "CC lugar"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto",
+          "side": "above",
+          "color": "orange"
+        },
+        {
+          "id": "p1",
+          "from": 2,
+          "to": 3,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "p2",
+          "from": 5,
+          "to": 10,
+          "labelId": "Predicado",
+          "side": "above",
+          "color": "blue"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det",
+          "side": "below",
+          "color": "pink"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo",
+          "side": "below",
+          "color": "green"
+        },
+        {
+          "id": "nv1",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "atr",
+          "from": 3,
+          "to": 3,
+          "labelId": "Atributo",
+          "side": "below",
+          "color": "teal"
+        },
+        {
+          "id": "neg",
+          "from": 5,
+          "to": 5,
+          "labelId": "CCneg",
+          "side": "below",
+          "color": "lime"
+        },
+        {
+          "id": "nv2",
+          "from": 6,
+          "to": 7,
+          "labelId": "Nverbal",
+          "side": "below",
+          "color": "yellow"
+        },
+        {
+          "id": "cc",
+          "from": 8,
+          "to": 10,
+          "labelId": "CClugar",
+          "side": "below",
+          "color": "lime"
+        }
+      ],
+      "difficulty": 4,
+      "requires": [
+        "sin_oficina"
+      ],
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "explanation": "Cláusula 1: «Mi hija» (sujeto) + «está enferma» (predicado con atributo). Cláusula 2: sujeto tácito «yo» + «no podré ir a la oficina»."
+    },
+    {
+      "id": "sin_build",
+      "path": [
+        "Construir"
+      ],
+      "type": "syntax_tree",
+      "prompt": "Ahora constrúyelo tú: toca la primera y la última palabra de cada estructura y luego su etiqueta.",
+      "tokens": [
+        "El",
+        "niño",
+        "come",
+        "una",
+        "manzana"
+      ],
+      "labels": [
+        {
+          "id": "Sujeto",
+          "content": "Sujeto"
+        },
+        {
+          "id": "Predicado",
+          "content": "Predicado"
+        },
+        {
+          "id": "Det",
+          "content": "Det."
+        },
+        {
+          "id": "Nucleo",
+          "content": "Núcleo"
+        },
+        {
+          "id": "Nverbal",
+          "content": "N. verbal"
+        },
+        {
+          "id": "CD",
+          "content": "CD"
+        }
+      ],
+      "constituents": [
+        {
+          "id": "s",
+          "from": 0,
+          "to": 1,
+          "labelId": "Sujeto"
+        },
+        {
+          "id": "p",
+          "from": 2,
+          "to": 4,
+          "labelId": "Predicado"
+        },
+        {
+          "id": "det",
+          "from": 0,
+          "to": 0,
+          "labelId": "Det"
+        },
+        {
+          "id": "n",
+          "from": 1,
+          "to": 1,
+          "labelId": "Nucleo"
+        },
+        {
+          "id": "nv",
+          "from": 2,
+          "to": 2,
+          "labelId": "Nverbal"
+        },
+        {
+          "id": "cd",
+          "from": 3,
+          "to": 4,
+          "labelId": "CD"
+        }
+      ],
+      "mode": "build",
+      "difficulty": 4,
+      "requires": [
+        "sin_compuesta"
+      ],
+      "theoryRefs": [
+        "t_analisis"
+      ],
+      "explanation": "Sujeto «El niño» y predicado «come una manzana» (núcleo verbal + CD)."
+    }
+  ]
+}
